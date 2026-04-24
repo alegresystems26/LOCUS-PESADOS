@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <meta name="description" content="Locus Pesados — Showroom digital de vehículos pesados, camiones y maquinaria vial en Buenos Aires."/>
+  <title>Locus Pesados | Vehículos Pesados & Maquinaria</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      /* ── Paleta Heavy Duty ── */
+      --bg:#0c0d0e;
+      --bg2:#101214;
+      --bg3:#161a1d;
+      --bg4:#1c2024;
+      --border:rgba(255,255,255,0.07);
+      --border2:rgba(255,255,255,0.13);
+      /* Amarillo Caterpillar como acento primario */
+      --acc:#FFB300;
+      --acc2:#ffc933;
+      --acc-dim:rgba(255,179,0,0.12);
+      --acc-glow:rgba(255,179,0,0.30);
+      /* Azul acero secundario */
+      --steel:#3A7BD5;
+      --steel-dim:rgba(58,123,213,0.12);
+      --white:#e8eaed;
+      --gray:rgba(232,234,237,0.42);
+      --gray2:rgba(232,234,237,0.22);
+      --font-display:'Rajdhani',sans-serif;
+      --font-body:'Inter',sans-serif;
+      --radius:6px;
+      --radius-lg:10px;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--white);font-family:var(--font-body);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+    ::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--acc);border-radius:0}
+    input,select,textarea{font-family:var(--font-body);color:var(--white)}
+    select option{background:#181c20}
+    a{text-decoration:none;color:inherit}
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.35}}
+    @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+    @keyframes slideInRight{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:translateX(0)}}
+    @keyframes stripeMove{from{background-position:0 0}to{background-position:60px 0}}
+
+    .anim-fadeup{animation:fadeUp 0.65s cubic-bezier(.22,1,.36,1) both}
+    .anim-fadein{animation:fadeIn 0.45s ease both}
+    [data-reveal]{opacity:0;transform:translateY(20px);transition:opacity 0.7s cubic-bezier(.22,1,.36,1),transform 0.7s cubic-bezier(.22,1,.36,1)}
+    [data-reveal].revealed{opacity:1;transform:translateY(0)}
+    [data-reveal-delay="1"]{transition-delay:.1s}[data-reveal-delay="2"]{transition-delay:.18s}
+    [data-reveal-delay="3"]{transition-delay:.26s}[data-reveal-delay="4"]{transition-delay:.34s}
+
+    /* ── BUTTONS — cuadrados, corporativos ── */
+    .btn-primary{background:var(--acc);color:#0c0d0e;border:none;border-radius:var(--radius);padding:12px 24px;font-family:var(--font-display);font-weight:700;font-size:.9rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;text-decoration:none}
+    .btn-primary:hover{background:var(--acc2);transform:translateY(-1px);box-shadow:0 6px 24px var(--acc-glow)}
+    .btn-outline{background:transparent;color:var(--white);border:1px solid var(--border2);border-radius:var(--radius);padding:12px 24px;font-family:var(--font-display);font-weight:600;font-size:.9rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;text-decoration:none}
+    .btn-outline:hover{border-color:var(--acc);color:var(--acc)}
+    .btn-green{background:#25D366;color:#fff;border:none;border-radius:var(--radius);padding:12px 24px;font-family:var(--font-display);font-weight:700;font-size:.9rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;text-decoration:none}
+    .btn-green:hover{background:#1ebe5d;transform:translateY(-1px);box-shadow:0 6px 24px rgba(37,211,102,.3)}
+    .btn-steel{background:var(--steel);color:#fff;border:none;border-radius:var(--radius);padding:12px 24px;font-family:var(--font-display);font-weight:700;font-size:.9rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;text-decoration:none}
+    .btn-steel:hover{background:#4a8be0;transform:translateY(-1px)}
+
+    /* ── TYPOGRAPHY ── */
+    .section-label{font-family:var(--font-display);font-size:.7rem;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--acc);display:flex;align-items:center;gap:10px}
+    .section-label::before{content:'';width:20px;height:3px;background:var(--acc);display:block}
+    .section-title{font-family:var(--font-display);font-size:clamp(2rem,5.5vw,3.8rem);font-weight:700;line-height:1;letter-spacing:.02em;text-transform:uppercase}
+
+    /* ── CARDS ── */
+    .card-surface{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-lg);transition:border-color .25s,transform .25s,box-shadow .25s}
+    .card-surface:hover{border-color:var(--border2)}
+
+    /* ── FORMS ── */
+    .form-field{display:flex;flex-direction:column;gap:5px}
+    .form-label{font-size:.68rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gray);font-family:var(--font-display)}
+    .form-input{background:var(--bg4);border:1px solid var(--border);border-radius:var(--radius);padding:11px 14px;color:var(--white);font-size:.85rem;outline:none;transition:border-color .2s;width:100%;font-family:var(--font-body)}
+    .form-input:focus{border-color:var(--acc)}
+    .form-input::placeholder{color:var(--gray2)}
+    .form-textarea{background:var(--bg4);border:1px solid var(--border);border-radius:var(--radius);padding:11px 14px;color:var(--white);font-size:.85rem;outline:none;transition:border-color .2s;width:100%;resize:vertical;font-family:var(--font-body)}
+    .form-textarea:focus{border-color:var(--acc)}
+    .form-textarea::placeholder{color:var(--gray2)}
+    .form-select{background:var(--bg4);border:1px solid var(--border);border-radius:var(--radius);padding:11px 38px 11px 14px;color:var(--white);font-size:.85rem;outline:none;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;transition:border-color .2s;cursor:pointer;width:100%;font-family:var(--font-body)}
+    .form-select:focus{border-color:var(--acc)}
+    .tab-btn{padding:10px 18px;border:none;background:transparent;color:var(--gray);font-family:var(--font-display);font-weight:600;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap}
+    .tab-btn.active{color:var(--white);border-bottom-color:var(--acc)}
+
+    /* ── LAYOUT ── */
+    .two-col{display:grid;gap:28px}
+    .grid-auto{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:18px}
+    .grid-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border)}
+    .services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px}
+    .footer-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:28px;margin-bottom:36px}
+    .filter-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+
+    /* ── VEHICLE PAGE ── */
+    .vehicle-page{position:fixed;inset:0;z-index:600;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;animation:slideInRight .32s cubic-bezier(.22,1,.36,1) both}
+
+    /* ── CAROUSEL ── */
+    .carousel-wrap{position:relative;width:100%;background:#000;overflow:hidden;touch-action:pan-y}
+    .carousel-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s ease}
+    .carousel-arrow{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:var(--radius);background:rgba(0,0,0,.6);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.12);color:#fff;font-size:1.3rem;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:10;transition:all .2s;-webkit-tap-highlight-color:transparent;line-height:1}
+    .carousel-arrow:hover{background:rgba(255,179,0,.75);color:#0c0d0e}
+    .carousel-arrow.left{left:12px}
+    .carousel-arrow.right{right:12px}
+    .carousel-dots{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:5px;z-index:10}
+    .carousel-dot{width:6px;height:6px;border-radius:0;background:rgba(255,255,255,.3);border:none;cursor:pointer;padding:0;transition:all .3s;-webkit-tap-highlight-color:transparent}
+    .carousel-dot.active{width:22px;background:var(--acc)}
+
+    /* ── LIGHTBOX ── */
+    .lightbox{position:fixed;inset:0;z-index:1200;background:rgba(0,0,0,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;animation:fadeIn .2s ease;touch-action:none}
+    .lightbox-img{max-width:calc(100vw - 100px);max-height:calc(100vh - 100px);object-fit:contain;border-radius:var(--radius);user-select:none}
+    .lightbox-side-btn{position:absolute;top:50%;transform:translateY(-50%);width:50px;height:50px;border-radius:var(--radius);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#fff;font-size:1.4rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s;-webkit-tap-highlight-color:transparent;line-height:1}
+    .lightbox-side-btn:hover{background:rgba(255,179,0,.5);color:#0c0d0e}
+    .lightbox-side-btn.left{left:12px}.lightbox-side-btn.right{right:12px}
+    .lightbox-close{position:absolute;top:16px;right:16px;width:42px;height:42px;border-radius:var(--radius);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#fff;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}
+    .lightbox-counter{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);font-family:var(--font-display);font-size:.75rem;color:rgba(255,255,255,.4);letter-spacing:.14em;text-transform:uppercase}
+
+    /* ── PAY BADGE ── */
+    .pay-badge{background:var(--bg4);border:1px solid var(--border);border-radius:var(--radius);padding:13px 15px;display:flex;gap:12px;align-items:flex-start}
+    .pay-icon{width:34px;height:34px;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+
+    /* ── CTA ACTIONS ── */
+    .action-btn{display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:var(--radius);border:1px solid var(--border2);background:var(--bg3);cursor:pointer;transition:all .2s;text-decoration:none;width:100%;text-align:left}
+    .action-btn:hover{border-color:rgba(37,211,102,.4);background:rgba(37,211,102,.05)}
+    .action-btn-icon{width:40px;height:40px;border-radius:var(--radius);background:rgba(37,211,102,.08);border:1px solid rgba(37,211,102,.2);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+
+    /* ── THUMB STRIP ── */
+    .thumb-strip{display:flex;gap:7px;overflow-x:auto;padding:10px 14px;scrollbar-width:none;background:var(--bg2)}
+    .thumb-strip::-webkit-scrollbar{display:none}
+    .thumb-img{width:72px;height:48px;object-fit:cover;border-radius:var(--radius);cursor:pointer;border:2px solid transparent;opacity:.45;flex-shrink:0;transition:all .2s}
+    .thumb-img.active{border-color:var(--acc);opacity:1}
+
+    /* ── SPEC CELLS ── */
+    .spec-grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border-radius:var(--radius);overflow:hidden}
+    .spec-cell{background:var(--bg3);padding:13px 8px;text-align:center}
+    .spec-label{font-size:.5rem;color:var(--gray2);text-transform:uppercase;letter-spacing:.1em;margin-bottom:3px;font-family:var(--font-display)}
+    .spec-val{font-family:var(--font-display);font-weight:700;font-size:.88rem;line-height:1.2}
+
+    /* ── OPERATION BADGE ── */
+    .op-badge-venta{background:rgba(255,179,0,.15);border:1px solid rgba(255,179,0,.35);color:var(--acc);font-family:var(--font-display);font-weight:700;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;padding:4px 10px;border-radius:var(--radius)}
+    .op-badge-alquiler{background:rgba(58,123,213,.15);border:1px solid rgba(58,123,213,.35);color:#6fa3f0;font-family:var(--font-display);font-weight:700;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;padding:4px 10px;border-radius:var(--radius)}
+
+    /* ── HAZARD STRIPE (decorativo) ── */
+    .hazard-stripe{height:4px;background:repeating-linear-gradient(90deg,var(--acc) 0,var(--acc) 12px,#0c0d0e 12px,#0c0d0e 24px);animation:stripeMove 1.5s linear infinite;opacity:.7}
+
+    /* ── RESPONSIVE ── */
+    @media(min-width:768px){
+      .two-col{grid-template-columns:1fr 1fr}
+      .inline-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+      .vehicle-2col{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+      .lightbox-img{max-width:calc(100vw - 140px);max-height:calc(100vh - 80px)}
+    }
+    @media(max-width:767px){
+      .spec-grid-4{grid-template-columns:repeat(2,1fr)}
+      .lightbox-side-btn{display:none}
+      .lightbox-img{max-width:100vw;max-height:78vh;border-radius:0}
+    }
+    @media(min-width:860px){.desktop-link{display:block!important}.hamburger-btn{display:none!important}}
+    #app{min-height:100vh}
+  </style>
+</head>
+<body>
+<div id="app"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+<script type="text/babel">
+const { useState, useEffect, useCallback, useRef } = React;
+
+/* ══════════════════════════════════════════════
+   CONSTANTS & DATA
+══════════════════════════════════════════════ */
+const WA = "5491155000000";
+const waLink = msg => `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+
+const VEHICLES = [
+  {
+    id:"scania-g410-2021",
+    brand:"Scania", model:"G 410", year:2021, km:250000, price:125000, priceLabel:null,
+    categoria:"Camiones", operacion:"Venta", ejes:"6x2",
+    capacidad:"45 T", hp:410, engine:"DC13 — 6 cilindros en línea", transmission:"Opticruise 12v",
+    color:"Blanco Alpine", badge:"Verificado",
+    image:"https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=900&q=85",
+    images:[
+      "https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=900&q=85",
+      "https://images.unsplash.com/photo-1519003722824-194d4455a60c?w=900&q=85",
+      "https://i.pinimg.com/736x/30/ec/dc/30ecdc0210ffd5b5b0575d918c05949c.jpg"
+    ],
+    desc:"El Scania G 410 es un tractor de largo recorrido de probada confiabilidad. Motor DC13 de 6 cilindros en línea con 410 CV, caja Opticruise y cabina G-series con alta habitabilidad para el conductor. Ideal para operaciones de cabotaje e internacional."
+  },
+  {
+    id:"semirremolque-baranda-volcable-2023",
+    brand:"Randon", model:"Semirremolque Baranda Volcable", year:2023, km:0, price:null, priceLabel:"Consultar precio",
+    categoria:"Semirremolques", operacion:"Alquiler", ejes:"3 Ejes",
+    capacidad:"28 T", hp:null, engine:"—", transmission:"—",
+    color:"Anaranjado industrial", badge:"0 km",
+    image:"https://i.pinimg.com/736x/6e/da/5f/6eda5f6f4f01d0ccd43f93efc405b6b3.jpg",
+    images:[
+      "https://i.pinimg.com/736x/6e/da/5f/6eda5f6f4f01d0ccd43f93efc405b6b3.jpg",
+      "https://i.pinimg.com/1200x/77/be/93/77be93ec7593794b7e9bfc2a6ff858ef.jpg",
+      "https://i.pinimg.com/1200x/77/be/93/77be93ec7593794b7e9bfc2a6ff858ef.jpg"
+    ],
+    desc:"Semirremolque de baranda volcable de 3 ejes fabricado en Argentina por Randon. Estructura en acero de alta resistencia, sistema de volcado hidráulico doble efecto, tolva de 28 toneladas de capacidad. Disponible en modalidad de alquiler por flota o unidad."
+  },
+  {
+    id:"mercedes-actros-2548-2020",
+    brand:"Mercedes-Benz", model:"Actros 2548", year:2020, km:320000, price:135000, priceLabel:null,
+    categoria:"Camiones", operacion:"Venta", ejes:"6x2",
+    capacidad:"45 T", hp:476, engine:"OM 471 — 6 cilindros en línea", transmission:"PowerShift 3 — 12v",
+    color:"Gris Tenorita", badge:"Usado",
+    image:"https://i.pinimg.com/736x/80/9f/78/809f7899094be48c479f5e8d9ad8474f.jpg",
+    images:[
+      "https://i.pinimg.com/736x/80/9f/78/809f7899094be48c479f5e8d9ad8474f.jpg",
+      "https://i.pinimg.com/736x/fe/4c/1d/fe4c1d69cbb545157230d604c08c9c89.jpg",
+      "https://i.pinimg.com/736x/6a/16/03/6a1603acb8e2741be0da8f8dd8363259.jpg"
+    ],
+    desc:"El Mercedes-Benz Actros 2548 es el estándar de referencia en larga distancia. Motor OM 471 de 476 CV, caja PowerShift 3, MirrorCam de serie y cabina GigaSpace con acceso de nivel. Con historial de mantenimiento completo en red oficial."
+  },
+  {
+    id:"vw-amarok-v6-2022",
+    brand:"Volkswagen", model:"Amarok V6 Extreme", year:2022, km:45000, price:42000, priceLabel:null,
+    categoria:"Utilitarios/Autos", operacion:"Venta", ejes:"4x4",
+    capacidad:"1 T", hp:258, engine:"3.0L TDI V6", transmission:"Automática 8v",
+    color:"Deep Black Pearl", badge:"Certificado",
+    image:"https://i.pinimg.com/1200x/ae/ff/17/aeff1723da0167f1f8163d88919f616f.jpg",
+    images:[
+      "https://i.pinimg.com/1200x/ae/ff/17/aeff1723da0167f1f8163d88919f616f.jpg",
+      "https://i.pinimg.com/1200x/0c/33/08/0c3308e4e8cb8fbe019bb580bc23029e.jpg",
+      "https://i.pinimg.com/1200x/9c/b5/7f/9cb57fe2736ef7c324d4513161f60fb2.jpg"
+    ],
+    desc:"La Volkswagen Amarok V6 Extreme es la pick-up premium de apoyo operativo por excelencia. Motor TDI V6 de 258 CV, tracción 4Motion con diferencial trasero bloqueante y suspensión independiente en eje delantero. Ideal para supervisión de obra y logística de última milla."
+  },
+  {
+    id:"ford-cargo-2429-2019",
+    brand:"Ford", model:"Cargo 2429 E", year:2019, km:180000, price:78000, priceLabel:null,
+    categoria:"Camiones", operacion:"Venta", ejes:"6x4",
+    capacidad:"28 T", hp:289, engine:"Cummins ISB 6.7L", transmission:"Manual 9v",
+    color:"Blanco", badge:"Usado",
+    image:"https://i.pinimg.com/1200x/af/67/b6/af67b65e4179e76f5e7b8e0acc04e037.jpg",
+    images:[
+      "https://i.pinimg.com/1200x/af/67/b6/af67b65e4179e76f5e7b8e0acc04e037.jpg",
+      "https://i.pinimg.com/1200x/e5/39/27/e53927d9980d3acea9e1885781197c9f.jpg",
+      "https://i.pinimg.com/1200x/5f/d7/54/5fd754ce796229170266b0a5f9ff008c.jpg"
+    ],
+    desc:"El Ford Cargo 2429 E es un cabezal robusto para media y larga distancia con configuración 6x4, ideal para terrenos difíciles. Motor Cummins ISB de 289 CV, cabina C-Flex de acceso fácil y suspensión trasera ballestas dobles parabólicas."
+  },
+  {
+    id:"semirremolque-furgon-2022",
+    brand:"Ercole", model:"Semirremolque Furgón Térmico", year:2022, km:0, price:null, priceLabel:"Consultar precio",
+    categoria:"Semirremolques", operacion:"Alquiler", ejes:"3 Ejes",
+    capacidad:"20 T", hp:null, engine:"—", transmission:"—",
+    color:"Blanco ISO", badge:"0 km",
+    image:"https://cuyosur.com/wp-content/uploads/2020/09/a.jpg",
+    images:[
+      "https://cuyosur.com/wp-content/uploads/2020/09/a.jpg",
+      "https://argentina.agrofystatic.com/media/catalog/product/cache/850x600/s/e/semirremolque-furg-n-t-rmico-m-MONTENEGRO-Acoplados-y-Semirremolques--agrofy-1-20210611025629.jpg",
+      "https://nuevomontenegro.com.ar/sitio/wp-content/uploads/2020/04/furgon-lacteo1-1030x773.jpg"
+    ],
+    desc:"Semirremolque furgón térmico fabricado por Ercole con aislación de poliuretano inyectado de 100mm. Cierres herméticos laterales y traseros, piso de aluminio antideslizante. Disponible con o sin equipo de frío Carrier o Thermo King. Alquiler por campaña o contrato anual."
+  },
+];
+
+const CATEGORIAS = ["Todas", ...new Set(VEHICLES.map(v => v.categoria))];
+const OPERACIONES = ["Todas", "Venta", "Alquiler"];
+const EJES_OPS = ["Todos", "4x2", "4x4", "6x2", "6x4", "3 Ejes"];
+
+const fmt = n => new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0}).format(n);
+const fmtKm = n => n === 0 ? "0 km" : `${new Intl.NumberFormat("es-AR").format(n)} km`;
+const fmtPrice = v => v.priceLabel ? v.priceLabel : fmt(v.price);
+
+/* ══════════════════════════════════════════════
+   SCROLL REVEAL
+══════════════════════════════════════════════ */
+function useReveal() {
+  useEffect(() => {
+    const els = document.querySelectorAll("[data-reveal]");
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add("revealed"); io.unobserve(e.target); } });
+    }, {threshold:0.07});
+    els.forEach(el => io.observe(el));
+    return () => io.disconnect();
+  });
+}
+
+/* ══════════════════════════════════════════════
+   ICONS
+══════════════════════════════════════════════ */
+const IconWA = ({size=16}) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+);
+
+const LogoSVG = () => (
+  <svg width="36" height="36" viewBox="0 0 36 36">
+    <rect width="36" height="36" fill="var(--acc)" rx="2"/>
+    <rect x="4" y="4" width="28" height="28" fill="none" stroke="rgba(0,0,0,0.25)" strokeWidth="1"/>
+    <text x="18" y="24" textAnchor="middle" fontFamily="Rajdhani" fontWeight="700" fontSize="15" fill="#0c0d0e" letterSpacing="1">LP</text>
+  </svg>
+);
+
+/* ══════════════════════════════════════════════
+   LIGHTBOX
+══════════════════════════════════════════════ */
+function Lightbox({ images, startIndex, onClose }) {
+  const [idx, setIdx] = useState(startIndex);
+  const touchX = useRef(null);
+  const prev = useCallback(() => setIdx(i => (i - 1 + images.length) % images.length), [images.length]);
+  const next = useCallback(() => setIdx(i => (i + 1) % images.length), [images.length]);
+
+  useEffect(() => {
+    const fn = e => { if(e.key==="ArrowLeft") prev(); if(e.key==="ArrowRight") next(); if(e.key==="Escape") onClose(); };
+    window.addEventListener("keydown", fn);
+    return () => window.removeEventListener("keydown", fn);
+  }, [prev, next, onClose]);
+
+  useEffect(() => {
+    window.history.pushState({lightbox:true}, "");
+    const fn = () => onClose();
+    window.addEventListener("popstate", fn, {once:true});
+    return () => window.removeEventListener("popstate", fn);
+  }, [onClose]);
+
+  const onTouchStart = e => { touchX.current = e.touches[0].clientX; };
+  const onTouchEnd = e => {
+    if(touchX.current === null) return;
+    const d = touchX.current - e.changedTouches[0].clientX;
+    if(Math.abs(d) > 40) d > 0 ? next() : prev();
+    touchX.current = null;
+  };
+
+  return (
+    <div className="lightbox" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}
+      onClick={e => { if(e.target===e.currentTarget) onClose(); }}>
+      <button className="lightbox-close" onClick={onClose}>✕</button>
+      <button className="lightbox-side-btn left" onClick={prev}>‹</button>
+      <img className="lightbox-img" src={images[idx]} alt="" draggable={false}/>
+      <button className="lightbox-side-btn right" onClick={next}>›</button>
+      <div className="lightbox-counter">{idx+1} / {images.length}</div>
+    </div>
+  );
+}
+
+/* ══════════════════════════════════════════════
+   CAROUSEL
+══════════════════════════════════════════════ */
+function Carousel({ images, heightRatio="50%", onOpenLightbox }) {
+  const [idx, setIdx] = useState(0);
+  const timer = useRef(null);
+  const touchX = useRef(null);
+  const goto = useCallback(i => setIdx((i + images.length) % images.length), [images.length]);
+  const resetTimer = useCallback((fn) => {
+    clearInterval(timer.current);
+    fn && fn();
+    timer.current = setInterval(() => setIdx(i => (i+1) % images.length), 4200);
+  }, [images.length]);
+  useEffect(() => {
+    timer.current = setInterval(() => setIdx(i => (i+1) % images.length), 4200);
+    return () => clearInterval(timer.current);
+  }, [images.length]);
+  const onTouchStart = e => { touchX.current = e.touches[0].clientX; };
+  const onTouchEnd = e => {
+    if(touchX.current === null) return;
+    const d = touchX.current - e.changedTouches[0].clientX;
+    if(Math.abs(d) > 40) resetTimer(d > 0 ? () => goto(idx+1) : () => goto(idx-1));
+    touchX.current = null;
+  };
+  return (
+    <div className="carousel-wrap" style={{paddingTop:heightRatio}} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+      {images.map((src,i) => (
+        <img key={src+i} className="carousel-img" src={src} alt={`Foto ${i+1}`}
+          style={{opacity:i===idx?1:0, cursor:"zoom-in"}}
+          onClick={() => onOpenLightbox(i)}
+          loading={i===0?"eager":"lazy"}/>
+      ))}
+      <div style={{position:"absolute",bottom:52,right:12,background:"rgba(0,0,0,.7)",backdropFilter:"blur(6px)",borderRadius:"var(--radius)",padding:"4px 10px",fontSize:".58rem",color:"rgba(255,255,255,.6)",display:"flex",gap:5,alignItems:"center",pointerEvents:"none",zIndex:5,fontFamily:"var(--font-display)",letterSpacing:".12em",textTransform:"uppercase"}}>
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+        Ampliar
+      </div>
+      <button className="carousel-arrow left" onClick={() => resetTimer(() => goto(idx-1))}>‹</button>
+      <button className="carousel-arrow right" onClick={() => resetTimer(() => goto(idx+1))}>›</button>
+      <div className="carousel-dots">
+        {images.map((_,i) => (
+          <button key={i} className={`carousel-dot${i===idx?" active":""}`} onClick={() => resetTimer(() => goto(i))}/>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ══════════════════════════════════════════════
+   VEHICLE PAGE
+══════════════════════════════════════════════ */
+function VehiclePage({ v, onClose }) {
+  const [lightboxIdx, setLightboxIdx] = useState(null);
+  const pageRef = useRef(null);
+
+  useEffect(() => {
+    window.history.pushState({vehicleId: v.id}, "", `#${v.id}`);
+    const fn = e => { if(!e.state || !e.state.vehicleId) onClose(); };
+    window.addEventListener("popstate", fn);
+    document.body.style.overflow = "hidden";
+    pageRef.current && pageRef.current.scrollTo(0,0);
+    return () => { window.removeEventListener("popstate", fn); document.body.style.overflow = ""; };
+  }, [v.id, onClose]);
+
+  const isAlquiler = v.operacion === "Alquiler";
+  const base = isAlquiler
+    ? `Hola! Me interesa consultar por el alquiler del ${v.brand} ${v.model} ${v.year} que vi en Locus Pesados.`
+    : `Hola! Me interesa el ${v.brand} ${v.model} ${v.year} (${fmtPrice(v)}) que vi en Locus Pesados.`;
+
+  const payments = isAlquiler ? [
+    {icon:"📋", title:"Contrato anual", info:"Alquiler por contrato de 12 meses con precio fijo. Incluye mantenimiento preventivo.", color:"#22c55e"},
+    {icon:"📦", title:"Alquiler por campaña", info:"Disponible por temporada o proyecto específico. Desde 30 días.", color:"#3b82f6"},
+    {icon:"🚛", title:"Alquiler de flota", info:"Descuentos escalonados para flotas de 3 o más unidades.", color:"#FFB300"},
+    {icon:"🔧", title:"Full service incluido", info:"Versiones con seguro, GPS y mantenimiento integral incluido.", color:"#8b5cf6"},
+  ] : [
+    {icon:"💵", title:"Contado", info:"Mejor precio garantizado al contado. Trámites incluidos.", color:"#22c55e"},
+    {icon:"💳", title:"Financiado", info:`Desde ${v.price ? fmt(Math.round(v.price*.20)) : "—"} de anticipo. Hasta 60 cuotas.`, color:"#3b82f6"},
+    {icon:"🔄", title:"Permuta / Recepción", info:"Recibimos su unidad usada como parte de pago. Valuación en 24hs.", color:"#FFB300"},
+    {icon:"🏦", title:"Crédito bancario", info:"Tramitamos prendarios y leasing con los principales bancos.", color:"#8b5cf6"},
+  ];
+
+  const ctaActions = isAlquiler ? [
+    {icon:"📞", label:"Consultar disponibilidad", sub:"Disponibilidad inmediata · Contratos flexibles",
+     href: waLink(`${base} Quisiera saber disponibilidad y condiciones de alquiler.`)},
+    {icon:"🚛", label:"Cotizar flota", sub:"Descuentos para 3 o más unidades",
+     href: waLink(`Hola! Quisiera cotizar el alquiler de flota de ${v.brand} ${v.model} en Locus Pesados.`)},
+    {icon:"🙋", label:"Hablar con un asesor", sub:"Respuesta inmediata por WhatsApp",
+     href: waLink(`${base} Quiero más información sobre condiciones de alquiler.`)},
+  ] : [
+    {icon:"🚛", label:"Consultar por compra", sub:"Financiamiento disponible · Trámites incluidos",
+     href: waLink(`${base} Quisiera recibir más información para concretar la compra.`)},
+    {icon:"📍", label:"Visitar el predio", sub:"Acceso camiones · Lun–Vie 8–18hs",
+     href: waLink(`${base} Me gustaría pasar por el predio a verlo en persona.`)},
+    {icon:"🙋", label:"Hablar con un asesor", sub:"Respuesta inmediata por WhatsApp",
+     href: waLink(`${base} Quiero más información sobre esta unidad.`)},
+  ];
+
+  return (
+    <>
+      <div ref={pageRef} className="vehicle-page">
+        <div className="hazard-stripe"/>
+
+        <div style={{position:"sticky",top:0,zIndex:50,background:"rgba(12,13,14,.97)",backdropFilter:"blur(20px)",borderBottom:"1px solid var(--border)",height:56,display:"flex",alignItems:"center",padding:"0 16px",gap:14}}>
+          <button onClick={() => { if(window.location.hash) window.history.back(); else onClose(); }}
+            style={{background:"var(--bg3)",border:"1px solid var(--border)",borderRadius:"var(--radius)",padding:"7px 14px",color:"var(--white)",cursor:"pointer",display:"flex",alignItems:"center",gap:6,fontFamily:"var(--font-display)",fontWeight:600,fontSize:".82rem",letterSpacing:".08em",textTransform:"uppercase",flexShrink:0,transition:"all .2s"}}
+            onMouseEnter={e=>{e.currentTarget.style.borderColor="var(--acc)";}}
+            onMouseLeave={e=>{e.currentTarget.style.borderColor="var(--border)";}}>
+            ← Volver
+          </button>
+          <div style={{flex:1,overflow:"hidden"}}>
+            <p style={{fontFamily:"var(--font-display)",fontWeight:700,fontSize:"clamp(.88rem,3vw,1rem)",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis",lineHeight:1.2,textTransform:"uppercase",letterSpacing:".04em"}}>{v.brand} {v.model}</p>
+            <p style={{fontFamily:"var(--font-display)",fontSize:".58rem",color:"var(--acc)",fontWeight:600,letterSpacing:".12em",textTransform:"uppercase"}}>{v.year} · {fmtKm(v.km)} · {v.categoria} · {v.ejes}</p>
+          </div>
+          <div style={{display:"flex",alignItems:"center",gap:8,flexShrink:0}}>
+            <span className={isAlquiler ? "op-badge-alquiler" : "op-badge-venta"}>{v.operacion}</span>
+            <p style={{fontFamily:"var(--font-display)",fontWeight:700,fontSize:"clamp(.9rem,3vw,1.1rem)",color:"var(--acc)"}}>{fmtPrice(v)}</p>
+          </div>
+        </div>
+
+        <div style={{maxWidth:1100,margin:"0 auto",paddingBottom:80}}>
+          <div style={{position:"relative"}}>
+            <Carousel images={v.images} heightRatio="50%" onOpenLightbox={i => setLightboxIdx(i)}/>
+            <span style={{position:"absolute",top:0,left:0,zIndex:10,background:"var(--acc)",color:"#0c0d0e",fontFamily:"var(--font-display)",fontWeight:700,fontSize:".6rem",letterSpacing:".14em",padding:"5px 16px",textTransform:"uppercase"}}>{v.badge}</span>
+            <span style={{position:"absolute",top:0,right:0,zIndex:10,background:isAlquiler?"var(--steel)":"rgba(0,0,0,.75)",backdropFilter:"blur(8px)",color:"#fff",fontFamily:"var(--font-display)",fontWeight:700,fontSize:".6rem",letterSpacing:".14em",padding:"5px 14px",textTransform:"uppercase"}}>{v.operacion}</span>
+          </div>
+
+          <div className="thumb-strip" style={{borderBottom:"1px solid var(--border)"}}>
+            {v.images.map((src,i) => (
+              <img key={i} className={`thumb-img${i===0?" active":""}`} src={src} alt="" onClick={() => setLightboxIdx(i)}/>
+            ))}
+            <div style={{flexShrink:0,display:"flex",alignItems:"center",paddingLeft:4}}>
+              <button onClick={() => setLightboxIdx(0)} style={{background:"var(--bg3)",border:"1px solid var(--border)",borderRadius:"var(--radius)",padding:"5px 12px",color:"var(--gray)",fontSize:".65rem",cursor:"pointer",whiteSpace:"nowrap",fontFamily:"var(--font-display)",letterSpacing:".08em",textTransform:"uppercase"}}>Galería →</button>
+            </div>
+          </div>
+
+          <div style={{padding:"22px 16px"}}>
+            <div className="vehicle-2col">
+
+              <div style={{display:"flex",flexDirection:"column",gap:18}}>
+                <div>
+                  <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:6,flexWrap:"wrap"}}>
+                    <p style={{fontFamily:"var(--font-display)",fontSize:".62rem",fontWeight:600,letterSpacing:".22em",color:"var(--acc)",textTransform:"uppercase"}}>{v.brand}</p>
+                    <span className={isAlquiler ? "op-badge-alquiler" : "op-badge-venta"}>{v.operacion}</span>
+                  </div>
+                  <h1 style={{fontFamily:"var(--font-display)",fontWeight:700,fontSize:"clamp(1.6rem,5vw,2.4rem)",letterSpacing:".03em",lineHeight:1,marginBottom:10,textTransform:"uppercase"}}>{v.model}</h1>
+                  <p style={{fontFamily:"var(--font-display)",fontWeight:700,fontSize:"clamp(1.7rem,6vw,2.6rem)",color:"var(--acc)",letterSpacing:".01em",lineHeight:1}}>{fmtPrice(v)}</p>
+                  <p style={{fontSize:".7rem",color:"var(--gray)",marginTop:4,fontFamily:"var(--font-display)",letterSpacing:".1em",textTransform:"uppercase"}}>
+                    {isAlquiler ? "Precio a convenir según contrato" : "Precio en USD · IVA incluido"}
+                  </p>
+                </div>
+
+                <div className="spec-grid-4">
+                  {[
+                    {l:"Config. Ejes",val:v.ejes},
+                    {l:"Capacidad",val:v.capacidad},
+                    {l:v.hp?"Potencia":"Tipo",val:v.hp ? `${v.hp} HP` : v.categoria.split("/")[0]},
+                    {l:"Kilómetros",val:fmtKm(v.km)}
+                  ].map(x => (
+                    <div key={x.l} className="spec-cell">
+                      <p className="spec-label">{x.l}</p>
+                      <p className="spec-val">{x.val}</p>
+                    </div>
+                  ))}
+                </div>
+
+                <div style={{background:"var(--bg3)",border:"1px solid var(--border)",borderRadius:"var(--radius-lg)",padding:"18px"}}>
+                  <p style={{fontFamily:"var(--font-display)",fontWeight:600,fontSize:".65rem",letterSpacing:".2em",textTransform:"uppercase",color:"var(--acc)",marginBottom:10}}>Descripción</p>
+                  <p style={{color:"rgba(232,234,237,.7)",fontSize:".86rem",lineHeight:1.8,fontFamily:"var(--font-body)"}}>{v.desc}</p>
+                </div>
+
+                <div style={{background:"var(--bg3)",border:"1px solid var(--border)",borderRadius:"var(--radius-lg)",padding:"18px"}}>
+                  <p style={{fontFamily:"var(--font-display)",fontWeight:600,fontSize:".65rem",letterSpacing:".2em",textTransform:"uppercase",color:"var(--acc)",marginBottom:14}}>Ficha Técnica</p>
+                  <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"10px 22px"}}>
+                    {[
+                      {l:"Marca",val:v.brand},
+                      {l:"Modelo",val:v.model},
+                      {l:"Año",val:v.year},
+                      {l:"Kilometraje",val:fmtKm(v.km)},
+                      {l:"Categoría",val:v.categoria},
+                      {l:"Operación",val:v.operacion},
+                      {l:"Config. de Ejes",val:v.ejes},
+                      {l:"Capacidad de carga",val:v.capacidad},
+                      ...(v.hp ? [{l:"Motor",val:v.engine},{l:"Potencia",val:`${v.hp} HP`}] : [{l:"Estructura",val:"Acero alta resistencia"}]),
+                      {l:"Transmisión",val:v.transmission || "—"},
+                      {l:"Color",val:v.color},
+                    ].map(x => (
+                      <div key={x.l} style={{paddingBottom:9,borderBottom:"1px solid var(--border)"}}>
+                        <p style={{fontSize:".55rem",color:"var(--gray2)",textTransform:"uppercase",letterSpacing:".1em",marginBottom:2,fontFamily:"var(--font-display)"}}>{x.l}</p>
+                        <p style={{fontWeight:500,fontSize:".85rem",fontFamily:"var(--font-body)"}}>{x.val}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <div style={{display:"flex",flexDirection:"column",gap:18}}>
+
+                <div style={{background:"var(--bg3)",border:"1px solid var(--border)",borderRadius:"var(--radius-lg)",padding:"18px"}}>
+                  <p style={{fontFamily:"var(--font-display)",fontWeight:600,fontSize:".65rem",letterSpacing:".2em",textTransform:"uppercase",color:"var(--acc)",marginBottom:14}}>
+                    {isAlquiler ? "Modalidades de alquiler" : "Formas de pago"}
+                  </p>
+                  <div style={{display:"flex",flexDirection:"column",gap:9}}>
+                    {payments.map((pm,i) => (
+                      <div key={i} className="pay-badge">
+                        <div className="pay-icon" style={{background:`${pm.color}16`,border:`1px solid ${pm.color}30`}}><span>{pm.icon}</span></div>
+                        <div style={{flex:1}}>
+                          <p style={{fontFamily:"var(--font-display)",fontWeight:700,fontSize:".88rem",marginBottom:2,textTransform:"uppercase",letterSpacing:".04em"}}>{pm.title}</p>
+                          <p style={{fontSize:".75rem",color:"var(--gray)",lineHeight:1.5,fontFamily:"var(--font-body)"}}>{pm.info}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                  <p style={{fontSize:".63rem",color:"var(--gray2)",marginTop:10,textAlign:"center",fontFamily:"var(--font-display)",letterSpacing:".06em"}}>
+                    {isAlquiler ? "* Condiciones sujetas a contrato. Consultá términos con su asesor." : "* Sujeto a aprobación crediticia. Consultá condiciones vigentes."}
+                  </p>
+                </div>
+
+                <div style={{background:"var(--bg3)",border:"1px solid var(--border)",borderRadius:"var(--radius-lg)",padding:"18px"}}>
+                  <p style={{fontFamily:"var(--font-display)",fontWeight:600,fontSize:".65rem",letterSpacing:".2em",textTransform:"uppercase",color:"var(--acc)",marginBottom:14}}>
+                    {isAlquiler ? "Iniciar consulta de alquiler" : "Iniciar proceso de compra"}
+                  </p>
+                  <div style={{display:"flex",flexDirection:"column",gap:9}}>
+                    {ctaActions.map((a,i) => (
+                      <a key={i} href={a.href} target="_blank" rel="noreferrer" className="action-btn">
+                        <div className="action-btn-icon">{a.icon}</div>
+                        <div style={{flex:1,minWidth:0}}>
+                          <p style={{fontFamily:"var(--font-display)",fontWeight:700,fontSize:".88rem",marginBottom:1,textTransform:"uppercase",letterSpacing:".04em"}}>{a.label}</p>
+                          <p style={{fontSize:".68rem",color:"var(--gray)",lineHeight:1.4,fontFamily:"var(--font-body)"}}>{a.sub}</p>
+                        </div>
+                        <div style={{color:"#25D366",flexShrink:0}}><IconWA size={17}/></div>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+
+                <a href={waLink(base)} target="_blank" rel="noreferrer" className="btn-green"
+                  style={{width:"100%",padding:"16px",fontSize:".9rem",borderRadius:"var(--radius)"}}>
+                  <IconWA size={20}/>
+                  {isAlquiler ? "Consultar alquiler por WhatsApp" : "Consultar precio y disponibilidad"}
+                </a>
+
+                <a href="tel:+5491126730927"
+                  style={{display:"flex",alignItems:"center",justifyContent:"center",gap:10,padding:"12px",borderRadius:"var(--radius)",border:"1px solid var(--border2)",color:"var(--white)",fontFamily:"var(--font-display)",fontWeight:600,fontSize:".85rem",letterSpacing:".08em",textTransform:"uppercase",textDecoration:"none",transition:"all .2s"}}
+                  onMouseEnter={e=>{e.currentTarget.style.borderColor="var(--acc)";e.currentTarget.style.color="var(--acc)";}}
+                  onMouseLeave={e=>{e.currentTarget.style.borderColor="var(--border2)";e.currentTarget.style.color="var(--white)";}}>
+                  📞 +54 9 11 2673-0927
+                </a>
+
+                <p style={{textAlign:"center",fontSize:".68rem",color:"var(--gray2)",fontFamily:"var(--font-display)",letterSpacing:".08em"}}>
+                  LOCUS PESADOS · BUENOS AIRES · <a href="https://instagram.com" target="_blank" rel="noreferrer" style={{color:"var(--acc)"}}>@LOCUSPESADOS</a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {lightboxIdx !== null && (
+        <Lightbox images={v.images} startIndex={lightboxIdx} onClose={() => setLightboxIdx(null)}/>
+      )}
+    </>
+  );
+}
+
+/* ══════════════════════════════════════════════
+   TOAST
+══════════════════════════════════════════════ */
+function Toast({ msg, onClose }) {
+  useEffect(() => { const t = setTimeout(onClose, 4000); return () => clearTimeout(t); }, [onClose]);
+  return (
+    <div style={{position:"fixed",bottom:28,left:"50%",transform:"translateX(-50%)",background:"#161a1d",border:"1px solid var(--acc)",borderRadius:"var(--radius)",padding:"12px 22px",zIndex:9999,display:"flex",alignItems:"center",gap:12,animation:"fadeUp 0.4s cubic-bezier(.22,1,.36,1)",boxShadow:"0 8px 40px rgba(0,0,0,.8)",whiteSpace:"nowrap"}}>
+      <span style={{color:"var(--acc)",fontSize:"1.1rem"}}>✓</span>
+      <span style={{fontSize:".84rem",fontWeight:500,fontFamily:"var(--font-body)"}}>{msg}</span>
+    </div>
+  );
+}
+
+/* ══════════════════════════════════════════════
+   NAV
+══════════════════════════════════════════════ */
+function Nav({ page, setPage }) {
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  useEffect(() => {
+    const fn = () => setScrolled(window.scrollY > 40);
+    window.addEventListener("scroll", fn, {passive:true});
+    return () => window.removeEventListener("scroll", fn);
+  }, []);
+  const links = [{id:"home",label:"Inicio"},{id:"stock",label:"Unidades"},{id:"services",label:"Servicios"},{id:"financing",label:"Financiamiento"},{id:"contact",label:"Contacto"}];
+  const go = id => { setPage(id); setMobileOpen(false); window.scrollTo(0,0); };
+  return (
+    <>
+      <nav style={{position:"fixed",top:0,left:0,right:0,zIndex:500,height:60,padding:"0 20px",display:"flex",alignItems:"center",justifyContent:"space-between",background:scrolled?"rgba(12,13,14,0.97)":"transparent",backdropFilter:scrolled?"blur(20px)":"none",borderBottom:scrolled?"1px solid var(--border)":"none",transition:"all .35s"}}>
+        <button onClick={() => go("home")} style={{background:"none",border:"none",cursor:"pointer",display:"flex",alignItems:"center",gap:11}}>
+          <LogoSVG/>
+          <div style={{textAlign:"left"}}>
+            <p style={{fontFamily:"var(--font-display)",fontWeight:700,fontSize:"1.1rem",letterSpacing:".1em",lineHeight:1,textTransform:"uppercase"}}>LOCUS</p>
+            <p style={{fontFamily:"var(--font-display)",fontSize:".46rem",letterSpacing:".35em",color:"var(--acc)",lineHeight:1,marginTop:1,textTransform:"uppercase"}}>PESADOS</p>
+          </div>
+        </button>
+        <div style={{display:"flex",gap:2,alignItems:"center"}}>
+          {links.map(l => (
+            <button key={l.id} onClick={() => go(l.id)} className="desktop-link"
+              style={{display:"none",background:"none",border:"none",cursor:"pointer",padding:"8px 13px",fontFamily:"var(--font-display)",fontWeight:600,fontSize:".78rem",letterSpacing:".1em",textTransform:"uppercase",color:page===l.id?"var(--white)":"var(--gray)",borderBottom:page===l.id?"2px solid var(--acc)":"2px solid transparent",transition:"all .2s"}}>
+              {l.label}
+            </button>
+          ))}
+        </div>
+        <div style={{display:"flex",alignItems:"center",gap:10}}>
+          <a href={waLink("Hola! Entré al sitio de Locus Pesados y quisiera consultar sobre las unidades disponibles.")} target="_blank" rel="noreferrer" className="btn-primary" style={{padding:"8px 16px",fontSize:".76rem"}}>
+            <IconWA/> WhatsApp
+          </a>
+          <button onClick={() => setMobileOpen(!mobileOpen)} className="hamburger-btn"
+            style={{background:"none",border:"1px solid var(--border)",borderRadius:"var(--radius)",padding:"8px",cursor:"pointer",display:"flex",flexDirection:"column",gap:4}}>
+            <span style={{width:18,height:2,background:"var(--white)",display:"block",transition:"all .3s",transform:mobileOpen?"rotate(45deg) translate(4px,4px)":"none"}}/>
+            <span style={{width:18,height:2,background:"var(--white)",display:"block",opacity:mobileOpen?0:1,transition:"opacity .2s"}}/>
+            <span style={{width:18,height:2,background:"var(--white)",display:"block",transition:"all .3s",transform:mobileOpen?"rotate(-45deg) translate(4px,-4px)":"none"}}/>
+          </button>
+        </div>
+      </nav>
+      {mobileOpen && (
+        <div style={{position:"fixed",inset:0,zIndex:490,background:"rgba(12,13,14,.99)",backdropFilter:"blur(20px)",display:"flex",flexDirection:"column",justifyContent:"center",alignItems:"center",gap:8,animation:"fadeIn .3s"}}>
+          {links.map((l,i) => (
+            <button key={l.id} onClick={() => go(l.id)}
+              style={{background:"none",border:"none",cursor:"pointer",fontFamily:"var(--font-display)",fontWeight:700,fontSize:"clamp(2rem,10vw,3rem)",letterSpacing:".06em",textTransform:"uppercase",color:page===l.id?"var(--acc)":"var(--white)",animation:`fadeUp .5s ${i*.07}s both`,padding:"6px 0"}}>
+              {l.label}
+            </button>
+          ))}
+          <div style={{marginTop:32,display:"flex",gap:12}}>
+            <a href="tel:+5491126730927" className="btn-outline" style={{fontSize:".78rem"}}>Llamar</a>
+            <a href={waLink("Hola! Entré al sitio de Locus Pesados.")} target="_blank" rel="noreferrer" className="btn-primary" style={{fontSize:".78rem"}}>WhatsApp</a>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
+
+/* ══════════════════════════════════════════════
+   VEHICLE CARD
+══════════════════════════════════════════════ */
+function VehicleCard({ v, i, onClick }) {
+  const [hov, setHov] = useState(false);
+  const isAlquiler = v.operacion === "Alquiler";
+  return (
+    <div data-reveal data-reveal-delay={String((i%4)+1)} className="card-surface"
+      style={{overflow:"hidden",cursor:"pointer",transform:hov?"translateY(-4px)":"none",boxShadow:hov?"0 20px 48px rgba(0,0,0,.6),0 0 0 1px rgba(255,179,0,.28)":"none",borderColor:hov?"rgba(255,179,0,.25)":"var(--border)"}}
+      onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)} onClick={() => onClick(v)}>
+      <div style={{position:"relative",aspectRatio:"16/9",overflow:"hidden",background:"#0a0b0c"}}>
+        <img src={v.image} alt={v.model} style={{width:"100%",height:"100%",objectFit:"cover",transition:"transform .6s cubic-bezier(.22,1,.36,1)",transform:hov?"scale(1.06)":"scale(1)"}} loading="lazy"/>
+        <div style={{position:"absolute",inset:0,background:"linear-gradient(to top,rgba(0,0,0,.72) 0%,transparent 55%)"}}/>
+        <div style={{position:"absolute",top:0,left:0,background:"var(--acc)",color:"#0c0d0e",fontSize:".54rem",fontWeight:700,letterSpacing:".14em",padding:"4px 12px",textTransform:"uppercase",fontFamily:"var(--font-display)"}}>{v.badge}</div>
+        <div style={{position:"absolute",top:0,right:0,background:isAlquiler?"var(--steel)":"rgba(0,0,0,.72)",backdropFilter:"blur(8px)",color:"#fff",fontSize:".58rem",fontWeight:600,padding:"4px 10px",fontFamily:"var(--font-display)",letterSpacing:".1em",textTransform:"uppercase"}}>{v.operacion}</div>
+        <div style={{position:"absolute",bottom:10,right:12,fontFamily:"var(--font-display)",fontWeight:700,fontSize:".62rem",letterSpacing:".12em",color:"rgba(255,255,255,.6)",textTransform:"uppercase"}}>{v.ejes}</div>
+        <div style={{position:"absolute",bottom:10,left:12,fontFamily:"var(--font-display)",fontWeight:600,fontSize:".58rem",letterSpacing:".12em",color:"rgba(255,255,255,.55)",textTransform:"uppercase"}}>{v.categoria}</div>
+      </div>
+      <div style={{padding:"15px 16px 17px"}}>
+        <p style={{fontFamily:"var(--font-display)",fontSize:".57rem",fontWeight:600,letterSpacing:".22em",color:"var(--acc)",textTransform:"uppercase",marginBottom:2}}>{v.brand}</p>
+        <h3 style={{fontFamily:"var(--font-display)",fontWeight:700,fontSize:"1.15rem",letterSpacing:".03em",marginBottom:11,lineHeight:1.05,textTransform:"uppercase"}}>{v.model}</h3>
+        <div style={{display:"flex",gap:14,marginBottom:12,paddingBottom:12,borderBottom:"1px solid var(--border)"}}>
+          {[{l:"Año",val:v.year},{l:"Km",val:fmtKm(v.km)},{l:"Carga",val:v.capacidad}].map(x => (
+            <div key={x.l}>
+              <p style={{fontSize:".5rem",color:"var(--gray2)",textTransform:"uppercase",letterSpacing:".1em",fontFamily:"var(--font-display)"}}>{x.l}</p>
+              <p style={{fontWeight:600,fontSize:".84rem",marginTop:1,fontFamily:"var(--font-display)"}}>{x.val}</p>
+            </div>
+          ))}
+        </div>
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+          <div>
+            <p style={{fontSize:".52rem",color:"var(--gray2)",textTransform:"uppercase",letterSpacing:".1em",fontFamily:"var(--font-display)"}}>{isAlquiler ? "Modalidad" : "Precio USD"}</p>
+            <p style={{fontFamily:"var(--font-display)",fontWeight:700,fontSize:isAlquiler?"1rem":"1.35rem",letterSpacing:".01em",lineHeight:1,color:isAlquiler?"var(--steel)":"var(--white)"}}>{fmtPrice(v)}</p>
+          </div>
+          <button onClick={e=>{e.stopPropagation();onClick(v);}}
+            style={{background:"var(--acc)",border:"none",color:"#0c0d0e",borderRadius:"var(--radius)",padding:"8px 14px",fontSize:".76rem",fontWeight:700,cursor:"pointer",fontFamily:"var(--font-display)",letterSpacing:".08em",textTransform:"uppercase",transition:"all .2s"}}
+            onMouseEnter={e=>{e.currentTarget.style.background="var(--acc2)";}}
+            onMouseLeave={e=>{e.currentTarget.style.background="var(--acc)";}}>
+            Ver ficha →
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ══════════════════════════════════════════════
+   PAGE: HOME
+══════════════════════════════════════════════ */
+function PageHome({ setPage, openVehicle }) {
+  useReveal();
+  return (
+    <div>
+      <section style={{position:"relative",minHeight:"100svh",display:"flex",alignItems:"center",overflow:"hidden",padding:"80px 24px 70px"}}>
+        <div style={{position:"absolute",inset:0,backgroundImage:"linear-gradient(rgba(255,179,0,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,179,0,.03) 1px,transparent 1px)",backgroundSize:"48px 48px"}}/>
+        <div style={{position:"absolute",inset:0,background:"radial-gradient(ellipse 60% 60% at 80% 50%,rgba(255,179,0,.07) 0%,transparent 65%),var(--bg)"}}/>
+        <div style={{position:"absolute",right:"-3%",top:"50%",transform:"translateY(-50%)",fontFamily:"var(--font-display)",fontWeight:700,fontSize:"clamp(5rem,16vw,13rem)",color:"rgba(255,255,255,.016)",lineHeight:1,userSelect:"none",pointerEvents:"none",letterSpacing:".06em",textTransform:"uppercase"}}>PESADOS</div>
+        <div style={{position:"absolute",left:0,top:0,bottom:0,width:4,background:"repeating-linear-gradient(180deg,var(--acc) 0,var(--acc) 14px,transparent 14px,transparent 28px)"}}/>
+        <div style={{position:"relative",maxWidth:880,zIndex:1,paddingLeft:20}}>
+          <p className="section-label anim-fadeup" style={{animationDelay:".1s",marginBottom:20}}>Buenos Aires · Argentina · Operamos desde 2010</p>
+          <h1 className="anim-fadeup" style={{animationDelay:".22s",fontFamily:"var(--font-display)",fontWeight:700,fontSize:"clamp(2.4rem,7vw,5.2rem)",lineHeight:.95,letterSpacing:".02em",marginBottom:20,textTransform:"uppercase"}}>
+            Potencia y capacidad<br/>operativa.<br/><span style={{color:"var(--acc)"}}>Soluciones integrales en<br/>transporte de carga.</span>
+          </h1>
+          <p className="anim-fadeup" style={{animationDelay:".33s",fontSize:"clamp(.85rem,2vw,1rem)",color:"var(--gray)",lineHeight:1.8,maxWidth:560,marginBottom:36,fontWeight:300,fontFamily:"var(--font-body)"}}>
+            Venta y alquiler de camiones, semirremolques y utilitarios de alta gama. Soluciones B2B para empresas de transporte, logística y construcción.
+          </p>
+          <div className="anim-fadeup" style={{animationDelay:".43s",display:"flex",gap:12,flexWrap:"wrap"}}>
+            <button className="btn-primary" onClick={() => { setPage("stock"); window.scrollTo(0,0); }} style={{padding:"14px 30px"}}>Ver Unidades →</button>
+            <button className="btn-steel" onClick={() => { setPage("contact"); window.scrollTo(0,0); }} style={{padding:"14px 30px"}}>Consultar Flota</button>
+          </div>
+        </div>
+        <div style={{position:"absolute",bottom:24,left:"50%",transform:"translateX(-50%)",display:"flex",flexDirection:"column",alignItems:"center",gap:5,animation:"pulse 2s infinite"}}>
+          <div style={{width:1,height:30,background:"linear-gradient(to bottom,transparent,var(--acc))"}}/>
+          <p style={{fontSize:".5rem",letterSpacing:".3em",color:"var(--acc)",textTransform:"uppercase",fontFamily:"var(--font-display)"}}>Scroll</p>
+        </div>
+      </section>
+
+      <div className="hazard-stripe"/>
+
+      <div style={{borderBottom:"1px solid var(--border)",padding:"13px 0",overflow:"hidden",background:"var(--bg2)"}}>
+        <div style={{display:"flex",gap:44,animation:"marquee 22s linear infinite",width:"max-content"}}>
+          {[...Array(3)].flatMap((_,ri) => ["Scania","Mercedes-Benz","Volvo","DAF","Iveco","MAN","Randon","Krone","Schmitz","Ford","Volkswagen","Freightliner"].map((b,bi) => (
+            <span key={`${ri}-${bi}`} style={{fontFamily:"var(--font-display)",fontWeight:600,fontSize:".7rem",letterSpacing:".28em",color:"var(--gray2)",textTransform:"uppercase",whiteSpace:"nowrap"}}>{b}</span>
+          )))}
+        </div>
+      </div>
+
+      <section style={{padding:"68px 24px",maxWidth:1100,margin:"0 auto"}}>
+        <div className="grid-stats">
+          {[{n:"300+",l:"Unidades gestionadas"},{n:"15",l:"Años en el sector"},{n:"B2B",l:"Foco empresarial"},{n:"24/7",l:"Soporte operativo"}].map((s,i) => (
+            <div key={i} data-reveal data-reveal-delay={String(i+1)} style={{background:"var(--bg2)",padding:"32px 24px",textAlign:"center",borderTop:"3px solid var(--acc)"}}>
+              <p style={{fontFamily:"var(--font-display)",fontWeight:700,fontSize:"clamp(2.2rem,5.5vw,3.5rem)",color:"var(--acc)",lineHeight:1,letterSpacing:".02em"}}>{s.n}</p>
+              <p style={{fontSize:".68rem",color:"var(--gray)",marginTop:7,letterSpacing:".16em",textTransform:"uppercase",fontFamily:"var(--font-display)"}}>{s.l}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section style={{padding:"0 24px 68px",maxWidth:1100,margin:"0 auto"}}>
+        <div data-reveal style={{display:"flex",justifyContent:"space-between",alignItems:"flex-end",marginBottom:36,gap:16,flexWrap:"wrap"}}>
+          <div>
+            <p className="section-label" style={{marginBottom:12}}>Disponibles ahora</p>
+            <h2 className="section-title">Unidades<br/><span style={{color:"var(--acc)"}}>en stock.</span></h2>
+          </div>
+          <button className="btn-outline" onClick={() => { setPage("stock"); window.scrollTo(0,0); }}>Ver todas →</button>
+        </div>
+        <div className="grid-auto">{VEHICLES.slice(0,4).map((v,i) => <VehicleCard key={v.id} v={v} i={i} onClick={openVehicle}/>)}</div>
+      </section>
+
+      <section style={{background:"var(--bg2)",borderTop:"1px solid var(--border)",borderBottom:"1px solid var(--border)",padding:"60px 24px",position:"relative",overflow:"hidden"}}>
+        <div style={{position:"absolute",inset:0,backgroundImage:"linear-gradient(135deg,rgba(255,179,0,.06) 0%,transparent 55%)"}}/>
+        <div style={{position:"absolute",top:0,right:0,width:4,height:"100%",background:"repeating-linear-gradient(180deg,var(--acc) 0,var(--acc) 12px,transparent 12px,transparent 24px)",opacity:.5}}/>
+        <div style={{position:"relative",maxWidth:720,margin:"0 auto",textAlign:"center"}}>
+          <p data-reveal className="section-label" style={{justifyContent:"center",marginBottom:14}}>Alquiler de flota</p>
+          <h2 data-reveal style={{fontFamily:"var(--font-display)",fontWeight:700,fontSize:"clamp(1.7rem,4.5vw,3rem)",letterSpacing:".03em",marginBottom:14,lineHeight:.95,textTransform:"uppercase"}}>¿NECESITA AMPLIAR SU FLOTA SIN INMOVILIZAR CAPITAL?</h2>
+          <p data-reveal style={{fontSize:".95rem",color:"var(--gray)",marginBottom:28,lineHeight:1.75,fontFamily:"var(--font-body)"}}>Alquiler de semirremolques y tractores por contrato. Descuentos escalonados a partir de 3 unidades. Mantenimiento y seguro incluido.</p>
+          <div style={{display:"flex",gap:12,justifyContent:"center",flexWrap:"wrap"}}>
+            <button data-reveal className="btn-primary" onClick={() => { setPage("contact"); window.scrollTo(0,0); }} style={{padding:"14px 32px"}}>Solicitar cotización →</button>
+            <a href={waLink("Hola! Quisiera cotizar el alquiler de flota en Locus Pesados.")} target="_blank" rel="noreferrer" className="btn-outline" style={{padding:"14px 32px"}}>WhatsApp directo</a>
+          </div>
+        </div>
+      </section>
+
+      <section style={{padding:"68px 24px",maxWidth:1100,margin:"0 auto"}}>
+        <div data-reveal style={{marginBottom:40}}>
+          <p className="section-label" style={{marginBottom:12}}>Nuestras soluciones</p>
+          <h2 className="section-title">Más que un proveedor<br/><span style={{color:"var(--acc)"}}>de vehículos.</span></h2>
+        </div>
+        <div className="services-grid">
+          {[
+            {icon:"🚛",t:"Venta de camiones",d:"Tractores y chasis de las principales marcas mundiales. Nuevos y usados con garantía."},
+            {icon:"🔗",t:"Semirremolques",d:"Volcables, furgones, plataformas y términos. Venta y alquiler de flota."},
+            {icon:"🏗️",t:"Utilitarios B2B",d:"Pick-ups, vans y utilitarios para equipos de obra, supervisión y logística."},
+            {icon:"🔧",t:"Gestión y service",d:"Mantenimiento preventivo, trámites de patentamiento y gestión de flota."},
+          ].map((s,i) => (
+            <div key={i} data-reveal data-reveal-delay={String(i+1)} className="card-surface"
+              style={{padding:"22px 20px",cursor:"pointer",borderBottom:"3px solid var(--acc)"}}
+              onClick={() => { setPage("services"); window.scrollTo(0,0); }}>
+              <div style={{fontSize:"1.7rem",marginBottom:12}}>{s.icon}</div>
+              <h3 style={{fontFamily:"var(--font-display)",fontWeight:700,fontSize:"1.05rem",marginBottom:8,textTransform:"uppercase",letterSpacing:".04em"}}>{s.t}</h3>
+              <p style={{fontSize:".8rem",color:"var(--gray)",lineHeight:1.65,fontFamily:"var(--font-body)"}}>{s.d}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section style={{padding:"0 24px 68px",maxWidth:1100,margin:"0 auto"}}>
+        <div data-reveal style={{marginBottom:36}}>
+          <p className="section-label" style={{marginBottom:12}}>Clientes</p>
+          <h2 className="section-title">Empresas que<br/><span style={{color:"var(--acc)"}}>confían en nosotros.</span></h2>
+        </div>
+        <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(min(100%,300px),1fr))",gap:14}}>
+          {[
+            {name:"Lic. Marcos G.",empresa:"TransCargo S.A.",txt:"Alquilamos 8 semirremolques por campaña hace 3 años. El servicio técnico es excelente y los tiempos de respuesta son inmejorables.",stars:5},
+            {name:"Ing. Patricia V.",empresa:"Obras Viales SRL",txt:"Compramos 3 tractores Scania en un año. El proceso fue rápido, los precios transparentes y los trámites los gestionaron ellos.",stars:5},
+            {name:"Cdr. Hernán T.",empresa:"Logística del Sur",txt:"Renovamos flota con Mercedes Actros. Recibieron nuestras unidades usadas como parte de pago sin problema. Muy profesionales.",stars:5},
+          ].map((t,i) => (
+            <div key={i} data-reveal data-reveal-delay={String(i+1)} className="card-surface" style={{padding:"20px",borderLeft:"3px solid var(--acc)"}}>
+              <div style={{display:"flex",gap:2,marginBottom:10}}>{[...Array(t.stars)].map((_,j) => <span key={j} style={{color:"var(--acc)",fontSize:".8rem"}}>★</span>)}</div>
+              <p style={{fontSize:".83rem",color:"rgba(232,234,237,.68)",lineHeight:1.75,marginBottom:14,fontStyle:"italic",fontFamily:"var(--font-body)"}}>"{t.txt}"</p>
+              <p style={{fontFamily:"var(--font-display)",fontWeight:700,fontSize:".85rem",textTransform:"uppercase",letterSpacing:".04em"}}>{t.name}</p>
+              <p style={{fontSize:".7rem",color:"var(--acc)",fontFamily:"var(--font-display)",letterSpacing:".06em"}}>{t.empresa}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}
+
+/* ══════════════════════════════════════════════
+   PAGE: STOCK
+══════════════════════════════════════════════ */
+function PageStock({ openVehicle }) {
+  useReveal();
+  const [q,setQ] = useState("");
+  const [categoria,setCategoria] = useState("Todas");
+  const [operacion,setOperacion] = useState("Todas");
+  const [ejes,setEjes] = useState("Todos");
+  const [order,setOrder] = useState("default");
+
+  let result = VEHICLES.filter(v =>
+    (categoria==="Todas"||v.categoria===categoria) &&
+    (operacion==="Todas"||v.operacion===operacion) &&
+    (ejes==="Todos"||v.ejes===ejes) &&
+    (q===""||`${v.brand} ${v.model} ${v.year} ${v.categoria} ${v.operacion}`.toLowerCase().includes(q.toLowerCase()))
+  );
+  if(order==="price_asc") result.sort((a,b)=>(a.price||0)-(b.price||0));
+  if(order==="price_desc") result.sort((a,b)=>(b.price||0)-(a.price||0));
+  if(order==="km_asc") result.sort((a,b)=>a.km-b.km);
+  if(order==="year_desc") result.sort((a,b)=>b.year-a.year);
+
+  const fi = {width:"100%",background:"var(--bg3)",border:"1px solid var(--border)",borderRadius:"var(--radius)",padding:"10px 13px",fontSize:".82rem",outline:"none",color:"var(--white)",transition:"border-color .2s",fontFamily:"var(--font-body)"};
+
+  return (
+    <div style={{paddingTop:60}}>
+      <div className="hazard-stripe"/>
+      <div style={{background:"var(--bg2)",borderBottom:"1px solid var(--border)",padding:"32px 24px 26px"}}>
+        <div style={{maxWidth:1100,margin:"0 auto"}}>
+          <p className="section-label" style={{marginBottom:10}}>Inventario</p>
+          <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-end",gap:16,flexWrap:"wrap"}}>
+            <h1 className="section-title" style={{fontSize:"clamp(1.8rem,5vw,2.8rem)"}}>Unidades disponibles</h1>
+            <p style={{color:"var(--gray)",fontSize:".83rem",fontFamily:"var(--font-display)",letterSpacing:".06em"}}>
+              <strong style={{color:"var(--acc)",fontWeight:700}}>{result.length}</strong> unidades encontradas
+            </p>
+          </div>
+        </div>
+      </div>
+      <div style={{maxWidth:1100,margin:"0 auto",padding:"22px 24px"}}>
+        <div style={{background:"var(--bg2)",border:"1px solid var(--border)",borderRadius:"var(--radius-lg)",padding:"16px",marginBottom:22,display:"flex",flexDirection:"column",gap:12}}>
+          <input value={q} onChange={e=>setQ(e.target.value)} placeholder="🔍  Buscar por marca, modelo, categoría, operación…" style={{...fi,padding:"11px 14px"}}/>
+          <div className="filter-grid">
+            <select value={categoria} onChange={e=>setCategoria(e.target.value)} style={fi} className="form-select">
+              {CATEGORIAS.map(c=><option key={c}>{c}</option>)}
+            </select>
+            <select value={operacion} onChange={e=>setOperacion(e.target.value)} style={fi} className="form-select">
+              {OPERACIONES.map(o=><option key={o}>{o}</option>)}
+            </select>
+            <select value={ejes} onChange={e=>setEjes(e.target.value)} style={fi} className="form-select">
+              {EJES_OPS.map(ej=><option key={ej}>{ej}</option>)}
+            </select>
+            <select value={order} onChange={e=>setOrder(e.target.value)} style={fi} className="form-select">
+              <option value="default">Ordenar por…</option>
+              <option value="price_asc">Precio: menor a mayor</option>
+              <option value="price_desc">Precio: mayor a menor</option>
+              <option value="km_asc">Menos kilómetros</option>
+              <option value="year_desc">Más nuevos primero</option>
+            </select>
+          </div>
+          {(q||categoria!=="Todas"||operacion!=="Todas"||ejes!=="Todos")&&(
+            <button onClick={()=>{setQ("");setCategoria("Todas");setOperacion("Todas");setEjes("Todos");}}
+              style={{background:"none",border:"1px solid var(--border)",borderRadius:"var(--radius)",padding:"7px 14px",color:"var(--gray)",fontSize:".72rem",cursor:"pointer",alignSelf:"flex-start",fontFamily:"var(--font-display)",letterSpacing:".08em",textTransform:"uppercase"}}>
+              ✕ Limpiar filtros
+            </button>
+          )}
+        </div>
+        {result.length > 0 ? (
+          <div className="grid-auto">{result.map((v,i) => <VehicleCard key={v.id} v={v} i={i} onClick={openVehicle}/>)}</div>
+        ) : (
+          <div style={{textAlign:"center",padding:"72px 24px",background:"var(--bg2)",borderRadius:"var(--radius-lg)",border:"1px solid var(--border)"}}>
+            <p style={{fontSize:"2.5rem",marginBottom:14}}>🔍</p>
+            <p style={{fontFamily:"var(--font-display)",fontWeight:700,fontSize:"1.1rem",textTransform:"uppercase",marginBottom:8}}>Sin resultados</p>
+            <p style={{color:"var(--gray)",marginBottom:22,fontFamily:"var(--font-body)"}}>Probá con otros filtros</p>
+            <button className="btn-primary" onClick={()=>{setQ("");setCategoria("Todas");setOperacion("Todas");setEjes("Todos");}}>Limpiar filtros</button>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* ══════════════════════════════════════════════
+   PAGE: SERVICES
+══════════════════════════════════════════════ */
+function PageServices({ setPage }) {
+  useReveal();
+  return (
+    <div style={{paddingTop:60}}>
+      <div className="hazard-stripe"/>
+      <div style={{background:"var(--bg2)",borderBottom:"1px solid var(--border)",padding:"32px 24px 26px"}}>
+        <div style={{maxWidth:1100,margin:"0 auto"}}><p className="section-label" style={{marginBottom:10}}>Lo que ofrecemos</p><h1 className="section-title" style={{fontSize:"clamp(1.8rem,5vw,2.8rem)"}}>Servicios</h1></div>
+      </div>
+      <div style={{maxWidth:1100,margin:"0 auto",padding:"40px 24px"}}>
+        {[
+          {icon:"🚛",t:"Venta de vehículos pesados",sub:"Camiones y tractores",d:"Stock permanente de tractores, camiones distribución y chasis de las marcas líderes mundiales. Cada unidad con revisión técnica de 300 puntos y documentación al día.",items:["Scania, Mercedes-Benz, Volvo, MAN, DAF","0km e importados usados","Garantía de hasta 6 meses","Historial de mantenimiento completo"]},
+          {icon:"🔗",t:"Alquiler de semirremolques",sub:"Flota flexible",d:"Alquiler de semirremolques volcables, furgones, plataformas y cisterneros por campaña, temporada o contrato anual. Con o sin seguro y mantenimiento incluidos.",items:["Contratos desde 30 días","Descuentos para flotas 3+ unidades","Mantenimiento preventivo incluido","GPS y telemetría disponible"]},
+          {icon:"🔄",t:"Permuta y usados",sub:"Su flota como parte de pago",d:"Recepción de unidades usadas como parte de pago con valuación técnica y comercial transparente. Liquidación rápida si no opta por la permuta.",items:["Valuación en menos de 48hs","Tasación por valuadores certificados","Liquidación inmediata disponible","Trámites sin costo adicional"]},
+          {icon:"📋",t:"Gestión integral",sub:"De la compra a la ruta",d:"Transferencias, patentamiento, habilitaciones ante DNRPA, RTO y RENSPA. Nos ocupamos de toda la burocracia para que su flota esté en ruta cuanto antes.",items:["Transferencias en 72hs hábiles","Tramitación de RTO y VTV","Habilitación de habilitaciones especiales","Gestoría sin filas ni demoras"]},
+        ].map((s,i) => (
+          <div key={i} data-reveal className="card-surface" style={{padding:"26px",marginBottom:12,display:"flex",gap:22,alignItems:"flex-start",flexWrap:"wrap",borderTop:"3px solid var(--acc)"}}>
+            <div style={{fontSize:"2rem",flexShrink:0,marginTop:2}}>{s.icon}</div>
+            <div style={{flex:1,minWidth:280}}>
+              <p style={{fontSize:".6rem",color:"var(--acc)",fontWeight:600,letterSpacing:".2em",textTransform:"uppercase",fontFamily:"var(--font-display)",marginBottom:4}}>{s.sub}</p>
+              <h3 style={{fontFamily:"var(--font-display)",fontWeight:700,fontSize:"1.25rem",marginBottom:10,letterSpacing:".04em",textTransform:"uppercase"}}>{s.t}</h3>
+              <p style={{color:"var(--gray)",lineHeight:1.75,fontSize:".85rem",marginBottom:16,fontFamily:"var(--font-body)"}}>{s.d}</p>
+              <ul style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(210px,1fr))",gap:"7px 20px",listStyle:"none"}}>
+                {s.items.map((item,j) => <li key={j} style={{fontSize:".8rem",color:"rgba(232,234,237,.7)",display:"flex",gap:8,fontFamily:"var(--font-body)"}}><span style={{color:"var(--acc)",flexShrink:0}}>→</span>{item}</li>)}
+              </ul>
+            </div>
+          </div>
+        ))}
+        <div data-reveal style={{background:"var(--acc-dim)",border:"1px solid rgba(255,179,0,.22)",borderRadius:"var(--radius-lg)",padding:"32px",textAlign:"center",marginTop:32}}>
+          <h3 style={{fontFamily:"var(--font-display)",fontWeight:700,fontSize:"clamp(1.3rem,4vw,1.9rem)",marginBottom:10,textTransform:"uppercase"}}>¿Necesita asesoramiento comercial?</h3>
+          <p style={{color:"var(--gray)",marginBottom:22,fontFamily:"var(--font-body)"}}>Nuestros asesores especializados en transporte y logística responden en minutos.</p>
+          <div style={{display:"flex",gap:12,justifyContent:"center",flexWrap:"wrap"}}>
+            <button className="btn-primary" onClick={() => { setPage("contact"); window.scrollTo(0,0); }}>Solicitar asesoramiento →</button>
+            <a href={waLink("Hola! Quisiera información sobre los servicios de Locus Pesados.")} target="_blank" rel="noreferrer" className="btn-outline">WhatsApp directo</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ══════════════════════════════════════════════
+   PAGE: FINANCING
+══════════════════════════════════════════════ */
+function PageFinancing({ showToast }) {
+  useReveal();
+  const [form,setForm] = useState({name:"",email:"",phone:"",empresa:"",unidad:"",amount:"",term:"36",income:"",downpayment:"",comments:""});
+  const [sent,setSent] = useState(false);
+  const set = k => e => setForm(p=>({...p,[k]:e.target.value}));
+  const price=Number(form.amount)||0, down=Number(form.downpayment)||0, term=Number(form.term)||36;
+  const finance=Math.max(0,price-down), rate=0.022;
+  const monthly=finance>0?(finance*rate*Math.pow(1+rate,term))/(Math.pow(1+rate,term)-1):0;
+  return (
+    <div style={{paddingTop:60}}>
+      <div className="hazard-stripe"/>
+      <div style={{background:"var(--bg2)",borderBottom:"1px solid var(--border)",padding:"32px 24px 26px"}}>
+        <div style={{maxWidth:1100,margin:"0 auto"}}><p className="section-label" style={{marginBottom:10}}>Estructura de compra</p><h1 className="section-title" style={{fontSize:"clamp(1.8rem,5vw,2.8rem)"}}>Financiamiento</h1></div>
+      </div>
+      <div style={{maxWidth:1100,margin:"0 auto",padding:"40px 24px"}}>
+        <div className="two-col">
+          <div>
+            <div data-reveal style={{marginBottom:20}}>
+              <h2 style={{fontFamily:"var(--font-display)",fontWeight:700,fontSize:"1.5rem",marginBottom:10,textTransform:"uppercase"}}>Opciones disponibles</h2>
+              <p style={{color:"var(--gray)",lineHeight:1.75,fontSize:".85rem",fontFamily:"var(--font-body)"}}>Estructuras de financiamiento diseñadas para empresas de transporte, logística y construcción.</p>
+            </div>
+            {[{t:"Leasing operativo",d:"Cuotas fijas, sin inmovilización de capital. Unidad no figura en balance.",tag:"Corporativo"},{t:"Crédito prendario",d:"Hasta 60 cuotas. Tasas diferenciales para empresas con CUIT activo.",tag:"Más solicitado"},{t:"Plan propio",d:"Financiamiento directo con Locus Pesados. Aprobación ágil sin banco.",tag:"Rápido"},{t:"Leaseback de flota",d:"Venda su flota actual y recupere liquidez sin dejar de operarla.",tag:"Estratégico"}].map((p,i) => (
+              <div key={i} data-reveal data-reveal-delay={String(i+1)} className="card-surface" style={{padding:"16px 18px",marginBottom:10,display:"flex",gap:14,alignItems:"flex-start",borderLeft:"3px solid var(--acc)"}}>
+                <div style={{flex:1}}>
+                  <div style={{display:"flex",gap:10,alignItems:"center",flexWrap:"wrap",marginBottom:4}}>
+                    <h4 style={{fontFamily:"var(--font-display)",fontWeight:700,fontSize:".95rem",textTransform:"uppercase",letterSpacing:".04em"}}>{p.t}</h4>
+                    <span style={{fontSize:".57rem",background:"var(--acc-dim)",color:"var(--acc)",padding:"3px 8px",borderRadius:"var(--radius)",fontWeight:600,letterSpacing:".1em",textTransform:"uppercase",fontFamily:"var(--font-display)"}}>{p.tag}</span>
+                  </div>
+                  <p style={{fontSize:".8rem",color:"var(--gray)",lineHeight:1.6,fontFamily:"var(--font-body)"}}>{p.d}</p>
+                </div>
+              </div>
+            ))}
+            <div data-reveal className="card-surface" style={{padding:"20px",marginTop:18}}>
+              <h3 style={{fontFamily:"var(--font-display)",fontWeight:700,fontSize:"1rem",marginBottom:16,textTransform:"uppercase",letterSpacing:".04em"}}>📊 Simulador de cuotas</h3>
+              <div style={{display:"flex",flexDirection:"column",gap:12}}>
+                <div className="form-field"><label className="form-label">Precio de la unidad (USD)</label><input className="form-input" type="number" placeholder="0" value={form.amount} onChange={set("amount")}/></div>
+                <div className="form-field"><label className="form-label">Anticipo / Enganche (USD)</label><input className="form-input" type="number" placeholder="0" value={form.downpayment} onChange={set("downpayment")}/></div>
+                <div className="form-field"><label className="form-label">Plazo</label><select className="form-select" value={form.term} onChange={set("term")}><option value="12">12 cuotas</option><option value="24">24 cuotas</option><option value="36">36 cuotas</option><option value="48">48 cuotas</option><option value="60">60 cuotas</option></select></div>
+                {monthly>0&&(
+                  <div style={{background:"var(--acc-dim)",border:"1px solid rgba(255,179,0,.25)",borderRadius:"var(--radius)",padding:15,textAlign:"center"}}>
+                    <p style={{fontSize:".63rem",color:"var(--gray)",marginBottom:4,textTransform:"uppercase",letterSpacing:".14em",fontFamily:"var(--font-display)"}}>Cuota estimada mensual</p>
+                    <p style={{fontFamily:"var(--font-display)",fontWeight:700,fontSize:"2rem",color:"var(--acc)"}}>{fmt(monthly)}</p>
+                    <p style={{fontSize:".63rem",color:"var(--gray)",marginTop:4,fontFamily:"var(--font-display)",letterSpacing:".06em"}}>A financiar: {fmt(finance)} · Tasa ref.: 2.2% mensual</p>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+          <div>
+            <div data-reveal className="card-surface" style={{padding:"24px"}}>
+              <h3 style={{fontFamily:"var(--font-display)",fontWeight:700,fontSize:"1.1rem",marginBottom:4,textTransform:"uppercase",letterSpacing:".04em"}}>Solicitar estructura comercial</h3>
+              <p style={{color:"var(--gray)",fontSize:".8rem",marginBottom:20,fontFamily:"var(--font-body)"}}>Completá el formulario y un asesor especializado te contacta en menos de 24hs hábiles.</p>
+              {sent ? (
+                <div style={{textAlign:"center",padding:"36px 0"}}>
+                  <div style={{fontSize:"2.8rem",marginBottom:12}}>✅</div>
+                  <h4 style={{fontFamily:"var(--font-display)",fontWeight:700,fontSize:"1.05rem",marginBottom:8,textTransform:"uppercase"}}>¡Solicitud recibida!</h4>
+                  <p style={{color:"var(--gray)",fontSize:".84rem",fontFamily:"var(--font-body)"}}>Un asesor especializado te contacta en menos de 24hs hábiles.</p>
+                  <button className="btn-outline" onClick={()=>setSent(false)} style={{marginTop:18}}>Nueva solicitud</button>
+                </div>
+              ) : (
+                <form onSubmit={e=>{e.preventDefault();setSent(true);showToast("¡Solicitud enviada! Te contactamos en menos de 24hs.");}} style={{display:"flex",flexDirection:"column",gap:13}}>
+                  <div className="inline-2">
+                    <div className="form-field"><label className="form-label">Nombre *</label><input required className="form-input" placeholder="Su nombre" value={form.name} onChange={set("name")}/></div>
+                    <div className="form-field"><label className="form-label">Empresa</label><input className="form-input" placeholder="Razón social" value={form.empresa} onChange={set("empresa")}/></div>
+                  </div>
+                  <div className="inline-2">
+                    <div className="form-field"><label className="form-label">Teléfono *</label><input required className="form-input" placeholder="+54 9 11..." value={form.phone} onChange={set("phone")}/></div>
+                    <div className="form-field"><label className="form-label">Email *</label><input required type="email" className="form-input" placeholder="email@empresa.com" value={form.email} onChange={set("email")}/></div>
+                  </div>
+                  <div className="form-field"><label className="form-label">Unidad de interés</label><select className="form-select" value={form.unidad} onChange={set("unidad")}><option value="">Seleccioná…</option>{VEHICLES.map(v=><option key={v.id} value={v.id}>{v.brand} {v.model} {v.year} — {fmtPrice(v)}</option>)}</select></div>
+                  <div className="inline-2">
+                    <div className="form-field"><label className="form-label">Precio ref. (USD)</label><input className="form-input" type="number" placeholder="Aprox." value={form.amount} onChange={set("amount")}/></div>
+                    <div className="form-field"><label className="form-label">Anticipo (USD)</label><input className="form-input" type="number" placeholder="0" value={form.downpayment} onChange={set("downpayment")}/></div>
+                  </div>
+                  <div className="form-field"><label className="form-label">Plazo preferido</label><select className="form-select" value={form.term} onChange={set("term")}><option value="12">12 cuotas</option><option value="24">24 cuotas</option><option value="36">36 cuotas</option><option value="48">48 cuotas</option><option value="60">60 cuotas</option></select></div>
+                  <div className="form-field"><label className="form-label">Detalles adicionales</label><textarea className="form-textarea" rows={3} placeholder="Cantidades, necesidades específicas de la flota, etc." value={form.comments} onChange={set("comments")}/></div>
+                  <button type="submit" className="btn-primary" style={{width:"100%",padding:"14px",fontSize:".88rem"}}>Enviar solicitud →</button>
+                  <p style={{fontSize:".63rem",color:"var(--gray2)",textAlign:"center",fontFamily:"var(--font-display)",letterSpacing:".08em"}}>INFORMACIÓN CONFIDENCIAL. NO COMPARTIDA CON TERCEROS.</p>
+                </form>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ══════════════════════════════════════════════
+   PAGE: CONTACT
+══════════════════════════════════════════════ */
+function PageContact({ showToast }) {
+  useReveal();
+  const [tab,setTab] = useState("consulta");
+  const [forms,setForms] = useState({
+    consulta:{name:"",email:"",phone:"",empresa:"",subject:"",msg:"",sent:false},
+    alquiler:{name:"",email:"",phone:"",empresa:"",unidad:"",desde:"",hasta:"",cantidad:"",sent:false},
+    permuta:{name:"",email:"",phone:"",empresa:"",brand:"",model:"",year:"",km:"",condition:"",comments:"",sent:false},
+  });
+  const set=(f,k)=>e=>setForms(p=>({...p,[f]:{...p[f],[k]:e.target.value}}));
+  const submit=f=>e=>{e.preventDefault();setForms(p=>({...p,[f]:{...p[f],sent:true}}));showToast("¡Solicitud recibida! Te respondemos a la brevedad.");};
+  const OK=({fk,lbl})=>(
+    <div style={{textAlign:"center",padding:"40px 20px"}}>
+      <div style={{fontSize:"2.6rem",marginBottom:12}}>🚛</div>
+      <h4 style={{fontFamily:"var(--font-display)",fontWeight:700,fontSize:"1.05rem",marginBottom:8,textTransform:"uppercase"}}>¡Solicitud recibida!</h4>
+      <p style={{color:"var(--gray)",fontSize:".84rem",marginBottom:20,fontFamily:"var(--font-body)"}}>Un asesor especializado se contacta a la brevedad.</p>
+      <button className="btn-outline" onClick={()=>setForms(p=>({...p,[fk]:{...p[fk],sent:false}}))}>Nueva {lbl}</button>
+    </div>
+  );
+  return (
+    <div style={{paddingTop:60}}>
+      <div className="hazard-stripe"/>
+      <div style={{background:"var(--bg2)",borderBottom:"1px solid var(--border)",padding:"32px 24px 26px"}}>
+        <div style={{maxWidth:1100,margin:"0 auto"}}><p className="section-label" style={{marginBottom:10}}>Atención comercial</p><h1 className="section-title" style={{fontSize:"clamp(1.8rem,5vw,2.8rem)"}}>Contacto</h1></div>
+      </div>
+      <div style={{maxWidth:1100,margin:"0 auto",padding:"32px 24px 72px"}}>
+        <div className="two-col">
+          <div>
+            <div data-reveal style={{marginBottom:22}}>
+              <h2 style={{fontFamily:"var(--font-display)",fontWeight:700,fontSize:"1.3rem",marginBottom:8,textTransform:"uppercase"}}>Predio y oficinas comerciales</h2>
+              <p style={{color:"var(--gray)",lineHeight:1.75,fontSize:".85rem",fontFamily:"var(--font-body)"}}>Playa de exposición con acceso para camiones y maquinaria. Atención B2B de lunes a sábado.</p>
+            </div>
+            {[{icon:"📍",t:"Dirección",d:"Av. del Libertador 4200, CABA (acceso camiones)"},{icon:"📞",t:"Teléfono",d:"+54 9 11 2673-0927"},{icon:"✉️",t:"Email comercial",d:"ventas@locuspesados.com.ar"},{icon:"🕐",t:"Atención",d:"Lun–Vie 8–18hs · Sáb 8–13hs"}].map((c,i) => (
+              <div key={i} data-reveal data-reveal-delay={String(i+1)} style={{display:"flex",gap:13,alignItems:"flex-start",padding:"13px 0",borderBottom:"1px solid var(--border)"}}>
+                <span style={{fontSize:"1.1rem",flexShrink:0}}>{c.icon}</span>
+                <div><p style={{fontFamily:"var(--font-display)",fontWeight:600,fontSize:".82rem",marginBottom:2,textTransform:"uppercase",letterSpacing:".08em"}}>{c.t}</p><p style={{color:"var(--gray)",fontSize:".84rem",fontFamily:"var(--font-body)"}}>{c.d}</p></div>
+              </div>
+            ))}
+            <div data-reveal style={{marginTop:20,borderRadius:"var(--radius-lg)",border:"1px solid var(--border)",background:"var(--bg3)",height:180,display:"flex",alignItems:"center",justifyContent:"center",flexDirection:"column",gap:8}}>
+              <span style={{fontSize:"1.7rem"}}>🗺️</span>
+              <p style={{color:"var(--gray)",fontSize:".78rem",fontFamily:"var(--font-body)"}}>Av. del Libertador 4200, CABA</p>
+              <a href="https://maps.google.com" target="_blank" rel="noreferrer" className="btn-outline" style={{padding:"7px 14px",fontSize:".72rem"}}>Google Maps</a>
+            </div>
+            <div data-reveal style={{marginTop:18}}>
+              <p style={{fontFamily:"var(--font-display)",fontWeight:600,fontSize:".7rem",letterSpacing:".16em",textTransform:"uppercase",color:"var(--gray)",marginBottom:10}}>Seguinos</p>
+              <div style={{display:"flex",gap:10,flexWrap:"wrap"}}>
+                {[{n:"LinkedIn",url:"https://linkedin.com"},{n:"Instagram",url:"https://instagram.com"},{n:"YouTube",url:"https://youtube.com"}].map(s=>(
+                  <a key={s.n} href={s.url} target="_blank" rel="noreferrer" className="btn-outline" style={{padding:"7px 14px",fontSize:".72rem"}}>{s.n}</a>
+                ))}
+              </div>
+            </div>
+          </div>
+          <div>
+            <div data-reveal className="card-surface" style={{overflow:"hidden"}}>
+              <div style={{display:"flex",borderBottom:"1px solid var(--border)",overflowX:"auto"}}>
+                {[{k:"consulta",l:"💬 Consulta"},{k:"alquiler",l:"🚛 Alquiler"},{k:"permuta",l:"🔄 Permuta"}].map(t=>(
+                  <button key={t.k} className={`tab-btn${tab===t.k?" active":""}`} onClick={()=>setTab(t.k)}>{t.l}</button>
+                ))}
+              </div>
+              <div style={{padding:"20px"}}>
+                {tab==="consulta"&&(forms.consulta.sent?<OK fk="consulta" lbl="consulta"/>:(
+                  <form onSubmit={submit("consulta")} style={{display:"flex",flexDirection:"column",gap:12}}>
+                    <div className="inline-2">
+                      <div className="form-field"><label className="form-label">Nombre *</label><input required className="form-input" placeholder="Su nombre" value={forms.consulta.name} onChange={set("consulta","name")}/></div>
+                      <div className="form-field"><label className="form-label">Empresa</label><input className="form-input" placeholder="Razón social" value={forms.consulta.empresa} onChange={set("consulta","empresa")}/></div>
+                    </div>
+                    <div className="inline-2">
+                      <div className="form-field"><label className="form-label">Teléfono *</label><input required className="form-input" placeholder="+54 9 11..." value={forms.consulta.phone} onChange={set("consulta","phone")}/></div>
+                      <div className="form-field"><label className="form-label">Email *</label><input required type="email" className="form-input" placeholder="email@empresa.com" value={forms.consulta.email} onChange={set("consulta","email")}/></div>
+                    </div>
+                    <div className="form-field"><label className="form-label">Tema</label><select className="form-select" value={forms.consulta.subject} onChange={set("consulta","subject")}><option value="">Seleccioná…</option><option>Consulta de compra</option><option>Alquiler de flota</option><option>Información técnica</option><option>Financiamiento</option><option>Permuta / recepción</option><option>Otro</option></select></div>
+                    <div className="form-field"><label className="form-label">Mensaje *</label><textarea required className="form-textarea" rows={4} placeholder="Detalle su consulta o requerimiento…" value={forms.consulta.msg} onChange={set("consulta","msg")}/></div>
+                    <button type="submit" className="btn-primary" style={{width:"100%",padding:"13px",fontSize:".88rem"}}>Enviar consulta →</button>
+                  </form>
+                ))}
+                {tab==="alquiler"&&(forms.alquiler.sent?<OK fk="alquiler" lbl="solicitud"/>:(
+                  <form onSubmit={submit("alquiler")} style={{display:"flex",flexDirection:"column",gap:12}}>
+                    <p style={{fontSize:".78rem",color:"var(--gray)",lineHeight:1.6,fontFamily:"var(--font-body)"}}>Cotización de alquiler por unidad o flota. Le respondemos en menos de 24hs hábiles.</p>
+                    <div className="inline-2">
+                      <div className="form-field"><label className="form-label">Nombre *</label><input required className="form-input" value={forms.alquiler.name} onChange={set("alquiler","name")}/></div>
+                      <div className="form-field"><label className="form-label">Empresa *</label><input required className="form-input" placeholder="Razón social" value={forms.alquiler.empresa} onChange={set("alquiler","empresa")}/></div>
+                    </div>
+                    <div className="inline-2">
+                      <div className="form-field"><label className="form-label">Teléfono *</label><input required className="form-input" placeholder="+54 9 11..." value={forms.alquiler.phone} onChange={set("alquiler","phone")}/></div>
+                      <div className="form-field"><label className="form-label">Email *</label><input required type="email" className="form-input" value={forms.alquiler.email} onChange={set("alquiler","email")}/></div>
+                    </div>
+                    <div className="form-field"><label className="form-label">Unidad requerida *</label><select required className="form-select" value={forms.alquiler.unidad} onChange={set("alquiler","unidad")}><option value="">Seleccioná…</option>{VEHICLES.filter(v=>v.operacion==="Alquiler").map(v=><option key={v.id} value={v.id}>{v.brand} {v.model} {v.year}</option>)}<option value="otro">Otra unidad (especificar en comentarios)</option></select></div>
+                    <div className="inline-2">
+                      <div className="form-field"><label className="form-label">Desde (fecha)</label><input type="date" className="form-input" value={forms.alquiler.desde} onChange={set("alquiler","desde")} style={{colorScheme:"dark"}}/></div>
+                      <div className="form-field"><label className="form-label">Hasta (fecha)</label><input type="date" className="form-input" value={forms.alquiler.hasta} onChange={set("alquiler","hasta")} style={{colorScheme:"dark"}}/></div>
+                    </div>
+                    <div className="form-field"><label className="form-label">Cantidad de unidades</label><select className="form-select" value={forms.alquiler.cantidad} onChange={set("alquiler","cantidad")}><option value="">Seleccioná…</option><option>1 unidad</option><option>2 unidades</option><option>3–5 unidades</option><option>6–10 unidades</option><option>Más de 10</option></select></div>
+                    <button type="submit" className="btn-steel" style={{width:"100%",padding:"13px",fontSize:".88rem"}}>🚛 Solicitar cotización de alquiler →</button>
+                  </form>
+                ))}
+                {tab==="permuta"&&(forms.permuta.sent?<OK fk="permuta" lbl="solicitud"/>:(
+                  <form onSubmit={submit("permuta")} style={{display:"flex",flexDirection:"column",gap:12}}>
+                    <p style={{fontSize:".78rem",color:"var(--gray)",lineHeight:1.6,fontFamily:"var(--font-body)"}}>Valuamos su unidad en 48hs. Puede usarla como parte de pago o recibir una oferta directa.</p>
+                    <div className="inline-2">
+                      <div className="form-field"><label className="form-label">Nombre *</label><input required className="form-input" value={forms.permuta.name} onChange={set("permuta","name")}/></div>
+                      <div className="form-field"><label className="form-label">Empresa</label><input className="form-input" value={forms.permuta.empresa} onChange={set("permuta","empresa")}/></div>
+                    </div>
+                    <div className="inline-2">
+                      <div className="form-field"><label className="form-label">Teléfono *</label><input required className="form-input" placeholder="+54 9 11..." value={forms.permuta.phone} onChange={set("permuta","phone")}/></div>
+                      <div className="form-field"><label className="form-label">Email *</label><input required type="email" className="form-input" value={forms.permuta.email} onChange={set("permuta","email")}/></div>
+                    </div>
+                    <div className="inline-2">
+                      <div className="form-field"><label className="form-label">Marca *</label><input required className="form-input" placeholder="Scania, MB…" value={forms.permuta.brand} onChange={set("permuta","brand")}/></div>
+                      <div className="form-field"><label className="form-label">Modelo *</label><input required className="form-input" value={forms.permuta.model} onChange={set("permuta","model")}/></div>
+                    </div>
+                    <div className="inline-2">
+                      <div className="form-field"><label className="form-label">Año *</label><input required className="form-input" type="number" placeholder="2018" value={forms.permuta.year} onChange={set("permuta","year")}/></div>
+                      <div className="form-field"><label className="form-label">Kilometraje</label><input className="form-input" type="number" value={forms.permuta.km} onChange={set("permuta","km")}/></div>
+                    </div>
+                    <div className="form-field"><label className="form-label">Estado general</label><select className="form-select" value={forms.permuta.condition} onChange={set("permuta","condition")}><option value="">Seleccioná…</option><option>Excelente — sin detalles</option><option>Muy bueno — detalles menores</option><option>Bueno — requiere service</option><option>Regular — requiere reparación</option></select></div>
+                    <div className="form-field"><label className="form-label">Observaciones</label><textarea className="form-textarea" rows={3} placeholder="Km del motor, reparaciones recientes, documentación…" value={forms.permuta.comments} onChange={set("permuta","comments")}/></div>
+                    <button type="submit" className="btn-primary" style={{width:"100%",padding:"13px",fontSize:".88rem"}}>🔄 Solicitar valuación →</button>
+                  </form>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ══════════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════════ */
+function Footer({ setPage }) {
+  return (
+    <footer style={{background:"var(--bg2)",borderTop:"1px solid var(--border)",padding:"40px 24px 26px"}}>
+      <div className="hazard-stripe" style={{marginBottom:40,opacity:.4}}/>
+      <div style={{maxWidth:1100,margin:"0 auto"}}>
+        <div className="footer-grid">
+          <div>
+            <div style={{display:"flex",alignItems:"center",gap:11,marginBottom:14}}>
+              <LogoSVG/>
+              <div>
+                <p style={{fontFamily:"var(--font-display)",fontWeight:700,fontSize:"1rem",letterSpacing:".1em",textTransform:"uppercase"}}>LOCUS</p>
+                <p style={{fontFamily:"var(--font-display)",fontSize:".44rem",letterSpacing:".35em",color:"var(--acc)",textTransform:"uppercase"}}>PESADOS</p>
+              </div>
+            </div>
+            <p style={{fontSize:".78rem",color:"var(--gray)",lineHeight:1.7,fontFamily:"var(--font-body)"}}>Soluciones integrales en transporte de carga, vehículos pesados y maquinaria vial. Buenos Aires, desde 2010.</p>
+          </div>
+          <div>
+            <p style={{fontFamily:"var(--font-display)",fontWeight:600,fontSize:".7rem",letterSpacing:".18em",textTransform:"uppercase",marginBottom:12,color:"var(--gray2)"}}>Navegación</p>
+            {[["home","Inicio"],["stock","Unidades"],["services","Servicios"],["financing","Financiamiento"],["contact","Contacto"]].map(([id,l])=>(
+              <button key={id} onClick={()=>{setPage(id);window.scrollTo(0,0);}} style={{background:"none",border:"none",display:"block",color:"var(--gray)",fontSize:".8rem",padding:"4px 0",cursor:"pointer",textAlign:"left",fontFamily:"var(--font-body)",transition:"color .2s",width:"100%"}} onMouseEnter={e=>{e.target.style.color="var(--white)"}} onMouseLeave={e=>{e.target.style.color="var(--gray)"}}>{l}</button>
+            ))}
+          </div>
+          <div>
+            <p style={{fontFamily:"var(--font-display)",fontWeight:600,fontSize:".7rem",letterSpacing:".18em",textTransform:"uppercase",marginBottom:12,color:"var(--gray2)"}}>Contacto</p>
+            <p style={{fontSize:".8rem",color:"var(--gray)",lineHeight:1.9,fontFamily:"var(--font-body)"}}>Av. del Libertador 4200<br/>CABA, Buenos Aires<br/>+54 9 11 5500-0000<br/>ventas@locuspesados.com.ar</p>
+          </div>
+          <div>
+            <p style={{fontFamily:"var(--font-display)",fontWeight:600,fontSize:".7rem",letterSpacing:".18em",textTransform:"uppercase",marginBottom:12,color:"var(--gray2)"}}>Atención</p>
+            <p style={{fontSize:".8rem",color:"var(--gray)",lineHeight:1.9,fontFamily:"var(--font-body)"}}>Lunes a Viernes<br/>8:00 — 18:00hs<br/>Sábados<br/>8:00 — 13:00hs</p>
+          </div>
+        </div>
+        <div style={{borderTop:"1px solid var(--border)",paddingTop:16,display:"flex",justifyContent:"space-between",alignItems:"center",flexWrap:"wrap",gap:12}}>
+          <p style={{fontSize:".68rem",color:"var(--gray2)",fontFamily:"var(--font-display)",letterSpacing:".08em"}}>© 2025 LOCUS PESADOS S.A. TODOS LOS DERECHOS RESERVADOS.</p>
+          <div style={{display:"flex",gap:14}}>
+            {["LinkedIn","Instagram","YouTube"].map(s=>(
+              <a key={s} href="#" style={{fontSize:".68rem",color:"var(--gray2)",transition:"color .2s",fontFamily:"var(--font-display)",letterSpacing:".08em"}} onMouseEnter={e=>{e.target.style.color="var(--white)"}} onMouseLeave={e=>{e.target.style.color="var(--gray2)"}}>{s}</a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+/* ══════════════════════════════════════════════
+   FLOATING WA
+══════════════════════════════════════════════ */
+function FloatingWA() {
+  const [vis,setVis] = useState(false);
+  useEffect(()=>{const t=setTimeout(()=>setVis(true),1500);return()=>clearTimeout(t);},[]);
+  return (
+    <a href={waLink("Hola! Entré al sitio de Locus Pesados y quisiera consultar sobre las unidades disponibles.")}
+      target="_blank" rel="noreferrer"
+      style={{position:"fixed",bottom:24,right:24,zIndex:400,width:54,height:54,background:"#25D366",borderRadius:"var(--radius)",display:"flex",alignItems:"center",justifyContent:"center",boxShadow:"0 4px 20px rgba(37,211,102,.38)",transition:"all .4s cubic-bezier(.22,1,.36,1)",opacity:vis?1:0,transform:vis?"scale(1)":"scale(0)",textDecoration:"none"}}
+      onMouseEnter={e=>{e.currentTarget.style.transform="scale(1.08)";e.currentTarget.style.boxShadow="0 8px 28px rgba(37,211,102,.5)";}}
+      onMouseLeave={e=>{e.currentTarget.style.transform="scale(1)";e.currentTarget.style.boxShadow="0 4px 20px rgba(37,211,102,.38)";}}>
+      <IconWA size={26}/>
+    </a>
+  );
+}
+
+/* ══════════════════════════════════════════════
+   APP ROOT — lógica 100% intacta
+══════════════════════════════════════════════ */
+function App() {
+  const [page, setPage] = useState("home");
+  const [selectedVehicle, setSelectedVehicle] = useState(null);
+  const [toast, setToast] = useState(null);
+  const showToast = useCallback(msg => setToast(msg), []);
+  const openVehicle = useCallback(v => { setSelectedVehicle(v); }, []);
+  const closeVehicle = useCallback(() => { setSelectedVehicle(null); }, []);
+  const navTo = useCallback(p => { setPage(p); setSelectedVehicle(null); window.scrollTo(0,0); }, []);
+
+  return (
+    <>
+      {!selectedVehicle && <Nav page={page} setPage={navTo}/>}
+      <div style={{display: selectedVehicle ? "none" : "block"}}>
+        <main>
+          {page==="home"      && <PageHome      setPage={navTo} openVehicle={openVehicle}/>}
+          {page==="stock"     && <PageStock     openVehicle={openVehicle}/>}
+          {page==="services"  && <PageServices  setPage={navTo}/>}
+          {page==="financing" && <PageFinancing showToast={showToast}/>}
+          {page==="contact"   && <PageContact   showToast={showToast}/>}
+        </main>
+        <Footer setPage={navTo}/>
+        <FloatingWA/>
+      </div>
+      {selectedVehicle && <VehiclePage v={selectedVehicle} onClose={closeVehicle}/>}
+      {toast && <Toast msg={toast} onClose={() => setToast(null)}/>}
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("app")).render(<App/>);
+</script>
+</body>
+</html>
